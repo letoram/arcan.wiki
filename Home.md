@@ -1,0 +1,40 @@
+Dissemination:
+* [Technical Overview Presentation (2015-2016)](https://speakerdeck.com/letoram/arcan) [(youtube video)](https://www.youtube.com/watch?v=07nqZIFRDJg)
+* [Design Slides](https://speakerdeck.com/letoram/arcan-design)
+* [Scripting Slides](https://speakerdeck.com/letoram/arcan-developer-intro)
+
+Generic Information:
+* [Roadmap](wiki/roadmap)
+* [Ontology](wiki/Ontology)
+* [Features](wiki/Features)
+* [Components and Status](wiki/Component-Status)
+* [Wayland Support](wiki/wayland)
+
+Use Issues:
+* [Linux EGL/KMS Setup](wiki/egl-dri)
+* [BSD specifics](wiki/bsd)
+
+Developer Information:
+* [Design Overview](wiki/Engine-Design)
+* [Scripting Guides / Exercises](wiki/Exercises)
+* [Lua API Overview](wiki/API)
+* [TUI](wiki/TUI)
+* [LED Controllers](wiki/LED-Controllers)
+* [Possible Experiments and Side-Projects](wiki/OddQuirk)
+* [Distribution Packaging notes](wiki/packaging)
+* [Wanted Contributions](wiki/contrib)
+* [Changelog](wiki/Changelog)
+
+Documentation on internals:
+* [Namespacing](wiki/Engine-Namespace)
+* [Security Model and Attack Surface](wiki/Engine-Security)
+* [Documentation and Testing](wiki/Documentation-Testing)
+* [Shared Memory Interface](wiki/Shmif)
+* [Build System, Developer Details](wiki/Build-System)
+
+Details on specific internal solutions:
+* [Multiple Displays](wiki/Engine-Multi-Display)
+* [Display-Server Specific Issues](wiki/Engine-Display-Server)
+* [Sharing and Remote Control](wiki/Sharing-and-Remoting)
+* [Input, Accessibility and Internationalization](wiki/Engine-Input)
+* [Rendering, Networking and External Window Managers](wiki/Rendering,-Networking-and-Window-Managers)
