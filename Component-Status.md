@@ -173,7 +173,7 @@ and user-unfriendly and that there is no distribution specific packaging and
 deployment.
 
 ## Tools and Backends ![](http://progressed.io/bar/20)
-### Xarcan ![](http://progressed.io/bar/60)
+### Xarcan ![](http://progressed.io/bar/75)
 Basic operations with glamor, dri3 etc. working, though advanced use like GLX
 easily runs into driver issues or switches to software- fallback implementations.
 Gamma controls/XRandr mapping does not support multiple- displays. Clipboard
@@ -191,11 +191,14 @@ compatibility notes should probably be established. A big problem is that many
 applications that use SDL2 ignores a lot of the features it provides in favor
 of setting up side-channels through things like GLX and FMOD.
 
-### Wayland ![](http://progressed.io/bar/25)
-See the src/tools/waybridge/README for status.
+### Wayland ![](http://progressed.io/bar/50)
+See the src/tools/waybridge/README for detailed status. The bigger blocks to
+development right now is the overall quality of toolkits with wayland backend
+support and the immaturity of the ecosystem when it comes to basic engineering
+in terms of verifying compliance and so on. 
 
-### Vrbridge ![](http://progressed.io/bar/5)
-Basic idea and interface in place, but infinite room for expansion. Tread
+### Vrbridge ![](http://progressed.io/bar/15)
+Basic idea and interface in place, but infinite room for expansion. Treading
 somewhat carefully since Khronos seem to have its sights set for standardization
 in this area.
 
