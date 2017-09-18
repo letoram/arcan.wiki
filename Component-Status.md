@@ -34,6 +34,12 @@ IDEs and Debugging need more work still. The event propagation is rather
 'string heavy' and a fastpath with numeric IDs should be provided for the
 noisiest ones (input and frameserver callback).
 
+### WM and Drawing Protocol ![](http://progressed.io/bar/10)
+This builds on the API defined by the Lua interface, reusing its documentation
+as an IDL and a recompilation of the lua translation unit to act as a protocol
+in order to allow external window managers in the traditional 'X' style of
+things.
+
 ### Database ![](http://progressed.io/bar/95)
 Feature-complete outside possible advanced niche features like splitting/
 merging subtables, Quality Assurance activities remaining.
@@ -53,23 +59,21 @@ audio fastpath (little- to no mixing, output straight to shmif) to reduce
 dependencies further, and for more clever mapping of shmif features in regards
 to state- transfer, clipboard etc.
 
-### SHMIF ![](http://progressed.io/bar/90)
+### SHMIF ![](http://progressed.io/bar/85)
 Most corner cases have been hammered out, mostly lack additional test vectors,
 especially for malicious use, along with the advanced extensions in terms of
-GPU migration and special data format support.
+GPU migration and special data format support e.g. vector and text- buffer
+interpretation.
 
 ### TUI ![](http://progressed.io/bar/70)
-Better multi-window handling with overlay support. Alternate cheaper/faster
-font rendering backend. Readline- style API. Bindings to Lua/Rust.
-
-### FAP ![](http://progressed.io/bar/5)
-(Package Format), Rough format idea and planned API exist but no real progress
+Better multi-window handling with overlay support and integration with
+shmif-server to nest/embed graphical subtasks.
 
 ## Frameservers ![](http://progressed.io/bar/65)
 
 ### Decode ![](http://progressed.io/bar/25)
 Libvlc is overly complex/modular distribution wise, and the frameserver
-severely lacks tons of AV quality work and advanced feature mapping
+severely lacks of AV quality work and advanced feature mapping
 (overlay subsegments for subtitles etc).
 
 ### Encode ![](http://progressed.io/bar/70)
@@ -86,14 +90,15 @@ that supports RDP and SPICE.
 ### Gaming ![](http://progressed.io/bar/90)
 Mostly QA and synchronization with changes in libretro.
 
-### Net ![](http://progressed.io/bar/45)
-Primitive implementation still - need to evict libapr, get better testing and
-wireshark support and fill in the missing NaCL (salt) encryption support
-before considering further development and evaluation.
+### Net ![](http://progressed.io/bar/10)
+Primitive implementation still - but should really be evicted and replaced
+with only local service discovery and mediation to other tasks (e.g. chaining
+to remoting, shmif-proxy and other tools).
 
 ### Terminal ![](http://progressed.io/bar/80)
 Quality work in terms of bugs with legacy edge cases and support for more
-common/uncommon escape sequences.
+common/uncommon escape sequences. A special 'LASH' mode that switches to a
+model that replaces the normal CLI shell with TUI integration is also left.
 
 ### Sandboxing ![](http://progressed.io/bar/5)
 Multiple experiments exist out-of-source, with the aclip tool acting as a
