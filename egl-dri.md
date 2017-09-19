@@ -1,9 +1,18 @@
-The VIDEO\_PLATFORM=egl-dri on linux and BSD is special in many ways, and the
-complexity in setting it up varies a lot on your wants and needs. Configuration
-and tuning is currently limited to a set of environment variables (run arcan
-without any arguments to list them), though this will be refactored shortly
-to use a more flexible configuration format as part of improving multi-vendor-GPU
-support.
+The VIDEO\_PLATFORM=egl-dri on Linux and BSDs is special in many ways, and the
+complexity in setting it up varies a lot on your wants and needs.
+
+There are two configuration mechanisms in play. One is to use the database via
+the arcan\_db tool to add key/value pairs to the 'arcan' appl, like:
+
+    arcan_db add_appl_kv arcan video_device /dev/dri/card1
+
+the other is to use environment variables, like:
+
+    export ARCAN_VIDEO_DEVICE=/dev/dri/card1
+
+If the environment variable for a specific config key is set, it will take
+precedence over a possible database entry. Run arcan without any arguments to
+see a list of configuration keys that the current build supports.
 
 [Nvidia-binary](#nvidia) specific details.
 
@@ -15,50 +24,35 @@ composers like Weston has. MAKE SURE that you have AT LEAST one /dev/dri/card
 node and hopefully also matching renderD nodes. Otherwise you need to fix your
 kernel/driver situation first or you won't get anywhere.
 
-**Second**, environment variables to consider: Note that we do not follow- or
-care much- for the XDG\_ set of specifications -- if those are relevant to your
-case, use a wrapper shellscript that maps the set of folders etc. to the
-namespaces the engine uses internally. See the manpage for ARCAN\*PATH
-entries.
-
-**Third**, permissions and devices. By default, the engine will just grab the
+**Second**, permissions and devices. By default, the engine will just grab the
 first available /dev/dri/cardN entry, and if your preferences differ, set the
-corresponding environment variable (ARCAN\_VIDEO\_DEVICE). You will need
-permissions on that device node (some distributions map this to graphics) and
-possibly root/capability to become drmMaster (don't ask...) or try your luck
-with the ARCAN\_VIDEO\_DRM\_NOMASTER. The reason why this isn't easier/more
-configurable right now is due to engine refactoring to support multi-GPU and
-GPU hotplugging. Note that some device node creation setups will not give you a
-deterministic allocation for cardN with multiple GPUs, fantastic. There has also
-been some reported success by having the cardN in the group arcan will be run as,
-and having the renderD nodes in a group that untrusted clients can access.
-
-Running arcan without any arguments will list the ones that are relevant to the
-Video and Input platform. Some that are of especial interest here are
-ARCAN\_VIDEO\_WAIT\_CONNECTOR, ARCAN\_VIDEO\_DRM\_NOMASTER,
-ARCAN\_VIDEO\_DRM\_NOBUFFER, ARCAN\_INPUT\_SCANDIR.
+corresponding config entry (video_device). You will need permissions on that
+device node (some distributions map this to graphics) and possibly root/capability
+to become drmMaster (don't ask...). The reason why this isn't easier/more configurable
+right now is due to engine refactoring to support multi-GPU and GPU hotplugging.
+Note that some device node creation setups will not give you a deterministic
+allocation for cardN with multiple GPUs, fantastic. There has also been some
+reported success by having the cardN in the group arcan will be run as, and having
+the renderD nodes in a group that untrusted clients can access.
 
 The corresponding (linux) event backend *deliberately* avoids udev. Either give
 the user arcan is running as access to the /dev/input set of nodes (usually by
 being added to the *input* group) or have the udev setup generate a suitable
-folder of nodes, and refer to it using the ARCAN\_INPUT\_SCANDIR environment.
+folder of nodes, and refer to it using the event\_scandir config key.
 
 The backend will use inotify to monitor that folder for new entries and try to
 probe / take control over those nodes when that happen. Note that we also need
-to have permission to run inotify on the folder. Restricting this to a
-whitelist is a good move in the days of devices like rubberDucky, but also
-because there is a ton of terrible input devices out there that generates many
-kHz of bad/broken samples that add a lot of processing overhead.
+to have permission to run inotify on the folder for that  to work. Restricting
+this to a whitelist is a good move in the days of devices like rubberDucky, but
+also because there is a ton of terrible input devices out there that generates
+many kHz of bad/broken samples that add a lot of invisible processing overhead.
 
 Keyboard maps, translation and other external notification systems are not part
-of the engine but rather of the running appl. There is a tools/conv.c utility
-for converting the linux native keymaps (the ones you'd use loadkeys for) to
-.lua scripts that works with the Durden appl and others that use the
-symtable.lua support script for translation tables, but it is not doing a
-fantastic job. The truth of the matter is that there's no good, reliable keymap
-format that can be used in linux. The 'least' broken / best documented format
-is the one used in android, but it's adaptation in desktop hardware configurations
-is limited at best.
+of the engine but rather of the running appl, though there is a support script
+(symtable.lua) that most appls tend to use, and this script has some basic map
+format. If the engine is built with XKB support, it will try and use XKB to
+translate whenever possible, assuming the related environment variables
+(XKB\_DEFAULT\_LAYOUT, XKB\_DEFAULT\_VARIANT, XKB\_DEFAULT\_MODEL) are set.
 
 **Note**, currently, the synchronization strategies in this platform are rather
 primitive. To handle multiple displays tear-free, we currently let the VSYNC of
@@ -70,38 +64,36 @@ fix this problems are 'atomic modeset' and 'synchronization fences', but both
 are very much works in progress.
 
 **Note**, another concession is that although there is support for virtual
-terminal switching (and "login managers"), it can (and should) be disabled,
-there are just too many race conditions in every layer available for this to
-work reliably for everyone and every occasion. Reasons for that is the
-underlying interface being complete shit and has a number of side effects that
-may or may not be relevant. Most engine features are in place to support
-multiple parallel sessions, or, in XDG terminology "seats" but we considered it
-a bad design and a bad idea, that will receive considerably less favor,
-attention and priority than important use-cases (reliable suspend resume, low
-energy consumption, ...).
+terminal switching, it can (and should) be disabled, there are just too many
+race conditions in every layer available for this to work reliably for everyone
+and every occasion. Reasons for that is the underlying interface being complete
+shit and has a number of side effects that may or may not be relevant. Most engine
+features are in place to support multiple parallel sessions, or, in XDG terminology
+"seats" but we considered it a bad design and a bad idea, that will receive
+considerably less favour, attention and priority than important use-cases
+(reliable suspend resume, low energy consumption, ...).
 
-**Note**, the platform currently does a poor (actually nothing at all) job
-doing hotplug detection (why this isn't provided through the normal device and
-ioctls but rather resort to sysfs scraping is surprising at the least, there
-might be valid reasons hiding in the drivers) and relies on an explicit rescan
-called from the scripting layer -- which can stall the graphics pipeline for
-several hundred milliseconds. Durden, for instance, permits rescan commands
-over the command channel named pipe -- hook that up to some other event layer
-and you're there. The problem is that there seem to be quite a few
-hard-to-catch race conditions (we are talking kernel crashes) from rapid and
-wild plug/unplug while-scanning operations.
+**Note**, the platform currently doesn't do any display connector hotplug detection
+(why this isn't provided through the normal device and ioctls but rather resort to
+sysfs scraping is surprising at the least, there might be valid reasons hiding in
+the drivers) and relies on an explicit rescan called from the scripting layer -- 
+which can stall the graphics pipeline for several hundred milliseconds. Durden,
+for instance, permits rescan commands over the command channel named pipe --
+hook that up to some other event layer and you're there. The problem is that
+there seem to be quite a few hard-to-catch race conditions (we are talking kernel crashes)
+from rapid and wild plug/unplug while-scanning operations.
 
 **Note**, drm/kms hardware support varies wildly, with a lot of instabilities
 directly related to the running kernel version etc. Concurrent use of multiple
-GPUs from the same or even from different vendors is not working, but it is
-a priority.
+GPUs from the same or even from different vendors rarely works, but it is a
+priority.
 
 **Note**, if arcan is running incredibly sluggish and taking up high CPU use,
 check so that you are not accidentally running Mesa with the llvmpipe / software
 fallback. In many distributions, the packages are actually split up, with individual
 mesa packages for each GPU driver. In void linux, for instance, if you install
 mesa but forget mesa-intel-dri (assuming an intel GPU), things may very well work,
-but perform slowly.
+but with terrible performance.
 
 **Note**, getting rid of X dependencies MesaGL and libdrm packaging typically
 come with dependencies to the entire X- set of libraries and everything that
@@ -124,11 +116,8 @@ restrictions apply, such as making sure there's no conflict with the Mesa-GL imp
 and that the nouveau driver is blacklisted.
 
 You will need to load the nvidia-drm module with the modeset=1 argument and set the
-ARCAN\_VIDEO\_EGL\_DEVICE environment variable. This is a temporary restriction due to
-the lack of a more flexible configuration setup, and difficulties getting our probing setup
-to understand which buffer transfer mechanism to use.
+device\_buffer config key to streams as there is currently no working auto-probing.
 
 Accelerated clients won't get to use handle/buffer passing either at the moment, we're
 still missing code in shmif/egl-dri to register as a "EGL External Platform interface"
 provider (seems like a decent workaround to the EGL spec though).
- 
