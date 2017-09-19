@@ -80,6 +80,14 @@ The more common way of setting the namespaces come from the command-line
 argument -t (which sets APPLBASE), -B (which sets SYS\_BIN) and -p (which
 sets APPL\_SHARED).
 
+They can also be set via the database in the 'arcan' appl keyspace, e.g.
+
+     arcan_db add_appl_kv arcan path_appl /tmp
+
+with the possible keys being:
+    path_appl, path_resource, path_state, path_applbase, path_applstore,
+    path_statebase, path_font, path_bin, path_lib, path_log
+
 For posix- related platforms, there is also the option to use environment
 variables to more finely define which namespaces points to where. These
 environment variables are (ENV(NAMESPACE) pattern):
