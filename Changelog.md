@@ -18,7 +18,7 @@
   and to access and change individual mesh attributes.
 * New function: rendertarget_reconfigure, used to change the target density of a
   rendertarget.
-* New functions: vr_limb, vr_metadata
+* New functions: vr_map_limb, vr_metadata
 * Updated function: define_rendertarget. It now returns status, accepts more mode flags
   (MSAA) and allows target density specification.
 * Updated function: alloc_surface. It now allows additional backend storage formats,
