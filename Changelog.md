@@ -1,3 +1,7 @@
+## 0.5.4 (ongoing)
+### Platform
+* OpenBSD: added mouse support
+
 ## 0.5.3
 ### Engine
 * Refactored frameserver- spawning parts to cut down on duplicated code paths and make
