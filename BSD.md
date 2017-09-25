@@ -65,3 +65,7 @@ on your system.
 
 Glamor is currently disabled in this build since I havn't figured out how to get the
 accelerated shmif- backend up and running on the adaptation of drm used in OpenBSD.
+
+There are still some issues with xkb and interpretation of keycodes coming from arcan,
+chances are that either there has to be some other patching done to inject into the
+path used by wscons, or try and rework into evdev scancodes through yet another table.
