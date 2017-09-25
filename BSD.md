@@ -42,6 +42,26 @@ now, so point ARCAN\_INPUT\_KEYMAPS to an existing keymap in
 The OpenBSD port will require a very recent (6.1+, preferably current)
 OpenBSD, and as recent an llvm build as possible.
 
-For now, look at the message from: https://github.com/letoram/arcan/commit/7d8313fb8229fc9586394b05a792618494e09338
+The VIDEO_PLATFORM=egl-dri configuration should run out of the box, though it
+is likely that it still needs to run as root for unknown reasons (it seems to
+relate to how /dev/drm nodes work, even chown:ing doesn't help).
 
-The port is still missing an input platform, to be added shortly.
+Getting Xarcan to build is a bit of a hurdle due to Xenocara being part of the
+system base packages and thus isn't split up into packages that can easily be
+reused. The following configuration works (if you take the time to manually build
+and install the required dependencies from source, eg. dri2proto, glproto, libX11,
+libXext, libXfont, libpciaccess, libxtrans, pixman, x11proto, Xutil, all of which
+can be found on the freedesktop xorg git.
+
+The following configure command worked on my setup:
+
+    ./configure --with-xkb-bin-directory=/usr/X11R6/bin --enable-kdrive --enable-xarcan
+         --disable-xorg --disable-xnest --disable-xvfb --disable-glamor --enable-glx
+         --disable-int10-module --disable-config-wscons
+
+Also note that pkg-search dir should either point to /usr/local/libdata/pkgconfig or
+have the corresponding arcan-shmif related pc files be moved to wherever it is set to
+on your system.
+
+Glamor is currently disabled in this build since I havn't figured out how to get the
+accelerated shmif- backend up and running on the adaptation of drm used in OpenBSD.
