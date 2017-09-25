@@ -1,4 +1,8 @@
 ## 0.5.4 (ongoing)
+### Engine
+* VR support now covers the full path from bridge communicating metadata and limb
+  discovery/loss/map/updates.
+
 ### Platform
 * OpenBSD: added mouse support
 
