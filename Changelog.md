@@ -3,8 +3,15 @@
 * VR support now covers the full path from bridge communicating metadata and limb
   discovery/loss/map/updates.
 
+### Lua
+* New function: define_linktarget used to create an offscreen render pipeline that
+  is tied to the pipeline of another rendertarget.
+
 ### Platform
 * OpenBSD: added mouse support
+
+### Tools/Xarcan
+* Ported to OpenBSD
 
 ## 0.5.3
 ### Engine
