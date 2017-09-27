@@ -6,6 +6,7 @@
 ### Lua
 * New function: define_linktarget used to create an offscreen render pipeline that
   is tied to the pipeline of another rendertarget.
+* Update function: camtag_model, change to allow forcing destination rendertarget
 
 ### Platform
 * OpenBSD: added mouse support
