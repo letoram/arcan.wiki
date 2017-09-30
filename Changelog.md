@@ -8,6 +8,10 @@
   is tied to the pipeline of another rendertarget.
 * Update function: camtag_model, change to allow forcing destination rendertarget
 
+### Terminal/Tui
+* Support for ligatures improved
+* Highlighting/Inverse/Full-Block cursor changed for better visibility
+
 ### Platform
 * OpenBSD: added mouse support
 
