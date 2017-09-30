@@ -23,9 +23,9 @@ audio effect matching, multichannel output configuration, basic synthesis,
 listener device management and control, HRTF (in regards to 3D).
 Planned to change in the 0.6-0.7 phase.
 
-### Special Devices ![](http://progressed.io/bar/65)
+### Special Devices ![](http://progressed.io/bar/85)
 Special devices covers LED controllers, advanced input device such as eye
-trackers, MENS sensors and a number of assistive devices. Currently, the ones
+trackers, MEMS sensors and a number of assistive devices. Currently, the ones
 usable for VR applications are being added to a separate tool / subsystem.
 
 ### Lua Interface ![](http://progressed.io/bar/90)
@@ -101,7 +101,7 @@ common/uncommon escape sequences. A special 'LASH' mode that switches to a
 model that replaces the normal CLI shell with TUI integration is also left.
 
 ### Sandboxing ![](http://progressed.io/bar/5)
-Multiple experiments exist out-of-source, with the aclip tool acting as a
+Multiple experiments exist out-of-source, with the aloadimage tool acting as a
 testing ground. No actual progress until 0.6/0.8.
 
 ## Interposition Libraries ![](http://progressed.io/bar/30)
@@ -124,11 +124,10 @@ side case of supporting multiple active GPU combinations and (PRIME) dynamic
 switching between the two still needs work, along with suspend/resume style
 launch\_external implementation.
 
-### FreeBSD ![](http://progressed.io/bar/80)
+### BSDs ![](http://progressed.io/bar/80)
 The FreeBSD platform has developed somewhat slower due to lack of access to
-hardware with driver support for accelerated buffer sharing. More importantly,
-it still lacks native input management for advanced input devices. The
-possibility of an OpenBSD port should also be explored further.
+hardware with driver support for accelerated buffer sharing, and same goes
+for OpenBSD.
 
 ### OS X ![](http://progressed.io/bar/80)
 The OSX platform does not have tight hardware integration e.g. multiple
