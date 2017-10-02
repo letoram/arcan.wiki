@@ -1,6 +1,9 @@
-This page act as a quick overview of the different parts of the API,
-and how they are logically grouped together. For exploring and figuring
-out how/where to use the different functions, look at the [Exercises](wiki/Exercises).
+This page act as a quick overview of the different parts of the API, and how
+they are logically grouped together. For exploring and figuring out how/where
+to use the different functions, look at the [Exercises](wiki/Exercises).
+
+For documentation and actual reference as to behavior, arguments and examples,
+see the .lua files in the doc/ subdirectory of the source repository.
 
 ## Setup
 Creating and launching an appl is as simple as creating a folder with a name
@@ -14,12 +17,17 @@ function apitest()
 end
 ```
 
-To implement a handler for various events, simply create functions in the global
-namespace that matches the pattern applname\_eventname, like this (will be _very_
-noisy):
+To implement a handler for various events, simply create functions in the
+global namespace that matches the pattern applname\_eventname, like this (will
+be _very_ noisy):
 ```lua
 function apitest()
 	warning("apitest");
+end
+
+function apitest_adopt(source, kind, parent, last)
+	warning("recover");
+	return false;
 end
 
 function apitest_clock_pulse()
@@ -30,28 +38,34 @@ function apitest_input(iotbl)
 	warning("input");
 end
 
+function apitest_preframe_pulse()
+  warning("preframe")
+end
+
+function apitest_postframe_pulse()
+	warning("postframe")
+end
+
 function apitest_display_state(disp)
 	warning("display changed");
 end
-
-function apitest_adopt(src)
-	warning("adopt");
-end
 ```
 
-the _display state_ and the _adopt_ entry points are somewhat more complex and used
-primarily for various corner cases (multiple screens, resolution switching and
-switching appl while handing over external connections).
+the _display state_ and the _adopt_ entry points are somewhat more complex and
+used primarily for various corner cases (multiple screens, resolution switching
+and switching appl while handing over external connections).
 
 ## Common Functions
-The following section covers a brief overview and tabled grouping of most functions
-exposed in the Lua API. In each group, the functions have been ordered by estimated
-usefullness (from common / useful to special needs / corner cases).
+The following section covers a brief overview and tabled grouping of most
+functions exposed in the Lua API. In each group, the functions have been
+ordered by estimated usefullness (from common / useful to special needs /
+corner cases).
 
 ### Creation / Destruction
-Most functions require an object identifier (vid- or visual-id) that either come
-from this group of functions or belong to the reserved constants _BADID_ / _WORLDID_.
-The functions are sorted by their estimated usefulness (from common to special cases)
+Most functions require an object identifier (vid- or visual-id) that either
+come from this group of functions or belong to the reserved constants _BADID_ /
+_WORLDID_.  The functions are sorted by their estimated usefulness (from common
+to special cases)
 
 | Name                    | Notes
 | ----------------------- | ---------------------
@@ -133,6 +147,7 @@ More advanced image operations for special effects, calculations and state manag
 | image\_framecyclemode      | Rotate backing store per frame for frameservers
 | resample\_image            | Use a shader to create an up/downscaled version
 | image\_pushasynch          | Make an asynch image load synchronous
+| image\_tesselation         | Subdivide the normal quad into a denser mesh
 
 ### Animation
 Animation in its more primitive forms is simply having a set of state images where
@@ -168,7 +183,14 @@ be reassigned.
 | define\_rendertarget       | offscreen rendertarget to vid- storage
 | define\_recordtarget       | rendertarget + encode frameserver feed
 | define\_calctarget         | rendertarget + readback + callback function
+| define\_linktarget         | rendertarget reusing pipeline
+| define\_feedtarget         | direct associate with output
+| define\_nulltarget         | bufferless output target
+| define\_arcantarget        | create upstream secondary surface
 | rendertarget\_forceupdate  | immediately process the drawing pipleine of a RT
+| rendertarget\_vids         | retrieve the current pipeline
+| rendertarget\_detach/attach| modify the pipeline
+| rendertarget\_reconfigure  | modify output properties
 | recordtarget\_gain         | change audio mixing for a source in a recordtarget
 | rendertarget\_noclear      | save memory bandwidth when a full- clear is not needed
 
@@ -226,6 +248,7 @@ configuration.
 | get\_key                | retrieve a specific kv from a specific domain
 | match\_keys             | search for matching kv pairs
 | list\_targets           | list valid targets for launch\_target
+| list\_target\_tags      | get sorting/categorisation tags for target
 | target\_configurations  | list valid configurations for launch\_target
 
 ### Audio
@@ -292,8 +315,8 @@ through the database functions.
 | read\_rawresource          |
 
 ### Accelerated Cursor
-On some limited pointers, there might be faster ways of drawing a mouse cursor than
-manually mapping it to a vid.
+On some limited pointers, there might be faster ways of drawing a mouse cursor
+than manually mapping it to a vid.
 
 | Name                       | Notes
 | -------------------------- | -----------------------------------------------
@@ -304,9 +327,9 @@ manually mapping it to a vid.
 | resize\_cursor             | Change the cursor output dimensions
 
 ### Input
-Most input management is through the applname\_input\_event which includes tracking
-new devices and so on. Scanning mechanism for detecting hotplug etc. is managed in
-the platform layer, transparent to the appl.
+Most input management is through the applname\_input\_event which includes
+tracking new devices and so on. Scanning mechanism for detecting hotplug etc.
+is managed in the platform layer, transparent to the appl.
 
 | Name                       | Notes
 | -------------------------- | -----------------------------------------------
@@ -329,7 +352,9 @@ keyboards, custom mood-leds and display backlight.
 | led\_intensity             | Set the brightness level for a single led
 | set\_led\_rgb              | Request a specific color for a single led
 | controller\_leds           | Get the number of availabe leds on a controller
-| hmd\_setup                 | Activate a HMD controller session (if available)
+| vr\_setup                  | Activate a VR controller session (if available)
+| vr\_metadata               | Retrieve display metadata from the VR controller
+| vr\_map\_limb              | Associate a VR- related input device with a model
 
 ### Networking
 Networking inteface design is mostly finished, frameserver backend still has some
@@ -361,6 +386,7 @@ header for details.
 | target\_alloc                 | (ED) Push a subsegment or listen for connection
 | target\_input / input\_target | (E) Input table must match format of \_input\_event
 | suspend / resume \_target     | (E) state control, pause processing / polling
+| message\_target               | (E) custom short utf-8 message
 | accept\_target                | Accept a request for a new subsegment
 | pacify\_target                | Disconnect / Destroy frameserver but keep data.
 | stepframe\_target             | (E) for synchronous transfer clocks
@@ -369,6 +395,8 @@ header for details.
 | bond\_target                  | (E/D) Both targets need snapshot and same format
 | reset\_target                 | (E) hint only
 | target\_displayhint           | (E) hint on desired resolution
+| target\_devicehint            | (E) migrate connection point or GPU
+| target\_fonthint              | (E/D) send font information
 | target\_updatehandler         | Replace active callback- function
 | target\_framemode             | (E) Hint on frame-delivery (synch, skipping)
 | target\_verbose               | Emit more / detailed events with frame delivery
@@ -376,14 +404,9 @@ header for details.
 | target\_flags                 | Specialized tuning for engine management
 | target\_synchronous           | Block/ack each transfer (expensive)
 | target\_parent                | Get primary segment for subsegment visual-id
+| target\_metadata              | Retrieve a table with tracking data
 | target\_coreopt               | (E) Send K/V pair
-| target\_pointsize             | (E) Render hint- for vector sources
-| target\_linewidth             | (E) Render hint- for vector sources
-| target\_postfilter            | (E) Deprecated, for toggling output filtering
-| target\_postfilter\_args      | (E) Deprecated, for tuning output filtering
 | target\_graphmode             | (E) Deprecated, for changing render modes
-| target\_portconfig            | (E) Suggest input mapping
-| define\_feedtarget            | (E) For exotic raw-data copy to output seg
 
 ### Debugging
 Support functions for getting performance or state data that might assist when

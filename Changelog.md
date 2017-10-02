@@ -2,6 +2,7 @@
 ### Engine
 * VR support now covers the full path from bridge communicating metadata and limb
   discovery/loss/map/updates.
+* (71939f) -0,-1 pipes and filters input setup added
 
 ### Lua
 * New function: define_linktarget used to create an offscreen render pipeline that
