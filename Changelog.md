@@ -7,6 +7,8 @@
 ### Lua
 * New function: define_linktarget used to create an offscreen render pipeline that
   is tied to the pipeline of another rendertarget.
+* New function: subsystem_reset used to rebuild subsystems (video only for now) to
+  allow live driver upgrades, active GPU switching and so on - without losing state
 * Update function: camtag_model, change to allow forcing destination rendertarget
 
 ### Terminal/Tui
@@ -15,6 +17,7 @@
 
 ### Platform
 * OpenBSD: added mouse support
+* Egl-Dri: swap-GPU slot added to db- based configuration
 
 ### Tools/VRbridge
 * Initial support for OpenHMD
