@@ -16,6 +16,9 @@
 ### Platform
 * OpenBSD: added mouse support
 
+### Tools/VRbridge
+* Initial support for OpenHMD
+
 ### Tools/Xarcan
 * Ported to OpenBSD
 
