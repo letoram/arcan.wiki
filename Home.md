@@ -9,6 +9,7 @@ Generic Information:
 * [Features](wiki/Features)
 * [Components and Status](wiki/Component-Status)
 * [Wayland Support](wiki/wayland)
+* [VR Support](wiki/vr)
 
 Use Issues:
 * [Linux EGL/KMS Setup](wiki/egl-dri)
