@@ -25,11 +25,11 @@ Unfortunately, there are still some deficiencies in the API documentation
 currently that prevents the 'inargs/outargs' fields to act as a
 template/interface-description language for generating the window-manager
 protocol bindings, but that means there's further reason to revise the
-documentation and the format so that it can be used and verified to server as
+documentation and the format so that it can be used and verified to serve as
 both interface and documentation. When that is in place, generating bindings
-and implementing a simple WM or too should be trivial. The more interesting
+and implementing a simple WM or two should be trivial. The more interesting
 prospect is to generate bindings that can translate from the WM- related subset
-of the X11 protocol, possibly allowing existing WMs to work.
+of the X11 protocol, possibly allowing existing X11 WMs to be reused.
 
 _A drawing API_ is necessary in order to cut down on the memory bandwidth
 issues that will become increasingly apparent as display resolution and
@@ -38,9 +38,10 @@ represent GPU resources work up to a point, but brings the severe issue that
 accelerated GPU access is a privilege boundary and a dangerous one at that - it
 is a tough challenge to get GPUs to work according to agreed upon
 specifications, it is tougher still to get them to perform under such
-conditions, particularly when resources are becoming saturated. It is currently
-not very difficult to create GPU accelerated clients that act as priority
-inversion or outright crashes the display server, which if DoS is in your
+conditions, particularly when resources are becoming saturated. Doing so in a
+way that is secure under such conditions are harder still. It is currently
+not very difficult to create GPU accelerated clients that trigger priority
+inversion or outright crashes the display server, which, if DoS is in your
 threat model, is a security failure.
 
 As more and more producers working with vector- defined contents, pushing
@@ -59,7 +60,7 @@ increasing attack surface in other ways. The rendering itself can also be
 proxied by using a lesser privileged arcan\_lwa instance as an interpreter,
 protecting the main display server instance against malicious workloads.
 
-For networking, things become more interesting. Most features are in place for
+For _networking_, things become more interesting. Most features are in place for
 building a shmif-server library that reuses most of the code that is present
 for managing frameservers in the normal arcan build. This will be used to allow
 TUI clients to multiplex other clients unto its own surface. As part of shmif,
@@ -67,7 +68,7 @@ it is possible to indicate that a client should MIGRATE (as default or fallback
 on connection termination) to another path or set of primitives.
 
 This allows the server to hand over connection primitives to a proxy, that can
-be bridge to a networked server. The type-model of segments and subsegments
+be bridge over a network. The type-model of segments and subsegments
 will then serve as means for selecting the best compression algorithm and
 settings for the job. This is, on paper at least, where the "lightweight-Arcan"
 build combines with both the drawing format and the external window manager
