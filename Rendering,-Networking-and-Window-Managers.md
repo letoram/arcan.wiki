@@ -61,11 +61,12 @@ proxied by using a lesser privileged arcan\_lwa instance as an interpreter,
 protecting the main display server instance against malicious workloads.
 
 For _networking_, things become more interesting. Most features are in place for
-building a shmif-server library that reuses most of the code that is present
-for managing frameservers in the normal arcan build. This will be used to allow
-TUI clients to multiplex other clients unto its own surface. As part of shmif,
-it is possible to indicate that a client should MIGRATE (as default or fallback
-on connection termination) to another path or set of primitives.
+building a shmif-server library (and starting with 0.5.3, a basic such library
+exists) that reuses most of the code that is present for managing frameservers
+in the normal arcan build. This will be used to allow TUI clients to multiplex
+other clients unto its own surface. As part of shmif, it is possible to indicate
+that a client should MIGRATE (as default or fallback on connection termination)
+to another path or set of primitives.
 
 This allows the server to hand over connection primitives to a proxy, that can
 be bridge over a network. The type-model of segments and subsegments
