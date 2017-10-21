@@ -25,6 +25,10 @@
 ### Tools/Xarcan
 * Ported to OpenBSD
 
+### Tools/Waybridge
+* Fixes to subsurface allocations
+* -egl-shm argument added, perform shm->dma_buf conversion in bridge to offload server
+
 ## 0.5.3
 ### Engine
 * Refactored frameserver- spawning parts to cut down on duplicated code paths and make
