@@ -28,6 +28,7 @@
 ### Tools/Waybridge
 * Fixes to subsurface allocations
 * -egl-shm argument added, perform shm->dma_buf conversion in bridge to offload server
+* single exec mode (arcan-wayland -exec /my/bin) for strong separation between clients
 
 ## 0.5.3
 ### Engine
