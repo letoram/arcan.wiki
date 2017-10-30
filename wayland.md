@@ -1,9 +1,6 @@
 This page covers the ongoing subproject for adding support for Wayland
 compatible clients to be able to connect and render using Arcan. It serves
-primarily as a notepad for how features are supposed to match and does not
-cover the part of writing a platform backend that makes arcan act as a Wayland
-client (easier project by far).
-
+primarily as a notepad for how features are supposed to match. Actual 
 Feature- state and progress itself is tracked in the corresponding
 [README.md](https://github.com/letoram/arcan/blob/master/src/tools/waybridge/README.md)
 
@@ -15,22 +12,23 @@ There are three ways the server functionality could be added (realistically):
 3. An separate translation tool.
 
 *Approach 1* was _dismissed_ due to the API design of libwayland-server, and
-the implications that design has on engine architecture and future hardening
-and debugging efforts. In short, it's a "squeeze-OO-into-C" dynamic hierarchy
-of pseudo-vtables mapped via FFI from an XML spec compiler. Resource allocation
-in this API is really really awkward and as soon as you screw it up, and you
-will screw it up, there's a UAF and/or type confusion related crash to be had
-with a callback- style nasty backtrace. Most/all compositors and clients can be
-crashed easily by just finding a resource someone assumed couldn't be destroyed
-at some of the many state transitions and just try and destroy it. To linger on
-the callback- vtable- approach some more: A lot of work is put down into keeping
-callbacks and callback driven APIs away from the engine (still not 100%), since
+the implications that design has on engine architecture and future security 
+hardening and debugging efforts. In short, it's a "squeeze-OO-into-C" dynamic
+hierarchy of pseudo-vtables mapped via libFFI from an XML spec compiler. Resource
+allocation in this API is really really awkward and as soon as you screw it up,
+and you will screw it up - every compositor project to this day has cleaned up
+such issues in their commit history - there's a UAF and/or type confusion related
+crash to be had with a "nested callback"- style nasty backtrace. Most/all compositors
+and clients can be crashed easily by just finding a resource someone assumed couldn't
+be destroyed at some of the many state transitions and just try and destroy it.
+To linger on the callback- vtable- approach some more: A lot of work is put down into
+keepingbcallbacks and callback driven APIs away from the engine (still not 100%), since
 they trivially lead to R/W mapped structures with pointers-to-functions lying
 around on easy to predict and modify- locations, increasing the risk for reliable
 exploitation. They also make the control-flow-graph of the engine dynamic without
 some luck and a great link-time optimiser, reducing the paths that can be locked
-down and verified at compile time. The option would be to reimplement working with
-the line-protocol itself, which is an unrealistic tradeoff for effort/reward.
+down and verified at compile time. The other option would be to reimplement working
+with the line-protocol itself, which is an unrealistic tradeoff for effort/reward.
 
 *Approach 2* was discarded due to its inherently 'hacky' nature and subsequent
 upkeep/maintenance, although it is likely the path with the least amount of
@@ -43,11 +41,10 @@ advantages of this approach here are:
 2. Reuse the same code-paths as a normal external/untrusted connection.
 3. Gain some resilience (i.e. server- crash recover)
 4. Indirection makes live migration possible (though costly)
-5. Compartmentation: you can spin up multiple wayland servers as different
-   'displays' for load balancing and sharing less XDG\_RUNTIME\_DIRs between
-   clients (easy attack vector right now) and you can block GL access per-
-   compartment or force-downgrade sub protocol- versions to protect against
-   whatever new versioning bug of the week there is.
+5. Compartmentation: you can spin up one translation process per wayland
+   client with minimal overhead, and in high-load shm producers, more
+   performance due to the task of uploading textures to the GPU being
+   performed inside the bridge process rather than inside the main server.
 
 Along with my favourite reason, no-one else is doing it this way.
 
@@ -62,7 +59,8 @@ quite a lot less actual features due to the, in my opinion, overly aggressive
 argument being that any supposedly missing features should be fixed with
 protocol extensions or the compositor opening up side channels through even
 more overcomplicated/overdesigned/underengineered IPC like D-Bus, which is
-just shifting the blame and not fixing the systemic problem.
+just shifting the blame and not fixing the systemic problem. It's not like
+the set of requirements have moved much in this area.
 
 The design of shmif attempts to cover the gamut of features needed to encompass
 current and _future_ desktop environments with a bias towards virtual-machine
@@ -85,8 +83,9 @@ context of the window management scheme in use. This is supposed to be
 mitigated through the shell- abstraction (wl\_shell, xdg\_shell, zxdg\_shell,
 fullscreen\_shell, ivi\_shell, ...) with an unpleasant two dimensional state
 explosion (version, shell-subprotocol) and the tedium of updating every client
-to actually use your shell. This is nice if you control and want to keep control
-of the entire stack and terrible if you do not.
+to actually use your shell and/or your set of protocol extensions.
+This is nice if you control and want to keep control of the entire stack and
+terrible if you do not.
 
 Worse, the client may (and practically already do) reject a connection where the
 version or subprotocol don't match expectations. This problem is already too
@@ -136,22 +135,24 @@ scaled recording, sharing, VR/3D UIs etc.
 Outside the quality and performance aspect, we have protocol complexity, window
 management style collisions and security issues. The security parts means that since
 the server side contributes nothing to the visual identity of the client, you
-can't use decorations to indicate trust- domain (e.g. border color in Qubes),
+can't use decorations to indicate trust- domain or origin (e.g. border color in Qubes);
 any client can be proxied and used as a 'mimic' in order to target and steal data.
 
 To combat the problems with mixed content attributes/content origin on the
 same surface, Wayland introduces the notion of subsurfaces, surface and subsurface
-synchronisation and ordering - though this solution
-would waste notable memory and memory bandwidth instead as the decoration
-surface itself will be rather empty, lend itself to overdraw or unnecessarily
+synchronisation and ordering - though this solution would waste notable memory and memory
+bandwidth instead as the decoration surface itself will be rather empty (or be comprised
+of 4+ subsurfaces that make synchronisation during drag-resize and similar operations
+complicated or race condition prone), lend itself to overdraw or unnecessarily
 evaluated fragments, likely with blending enabled due to shadows with alpha,
 and necessarily larger than the relevant contents. In addition, each surface can
 be annotated with a number of regions that indicate if they are opaque, input etc.
 so that the compositor can chose to partially disable blending operations.
 Contrary to their name, subsurface are not clipped, meaning that they are free
-to extend the confines of their parent surface. In principle, this can be worked
+to extend the confines of their parent surface and only by considering the circumference
+of the subsurfaces do you know the size of the window. In principle, this can be worked
 around with the VIEWPORT- hint events, but it makes window management modes like
-tiling a lot more complicated.
+tiling a lot more complicated - and it can very likely be exploited to steal input.
 
 Then comes protocol and window management complications. Now the window manager
 has to communicate more state to the client; there need to be definitions about
@@ -159,20 +160,24 @@ has to communicate more state to the client; there need to be definitions about
 buffer update drawing the right icons in the titlebar while also updating the
 mouse cursor to reflect the possible drag action. As an effect, all window-
 management actions now become latency-sensitive as they require at least a 
-full roundtrip, hurting the option for network transparency.
+full roundtrip, hurting the option for network transparency - and since you have
+no guarantee that a client won't stop responding, also need to provide alternative
+window management modes for move and resize server-side.
 
 ## Input Model
 This one is really painful. Shmif support analog, digital, touch and translated
 devices that may be entirely synthetic, unicasted or broadcasted - with a controlled
 additional path for more complicated special purpose devices. A client should always
 be ready to receive and manage input as there's no notion of 'input focus', only
-visibility states.
+visibility states. These events are packed and delivered memory mapped or out of
+bounds with resize and a/v synch operations so that processing can live in its own
+thread and not starve graphics operations.
 
 System-wise, Keyboards ("translated" devices) result in a hierarchy of translation
 tables, scancode to keycode to keysym to some locale specific encoding or worse.
 On top of that, there is an assumed state machine in modifier keys, (di-, tri- n-)
-acretic sequences and num- caps- lock, repeat rates, initial and on-going repeat
-rates and so on.
+cretic (latched) sequences and num- caps- lock, repeat rates, initial and on-going
+repeat rates and so on.
 
 Wayland dictates a capability table as part of the 'seat' protocol. This
 table has one slot for each of the mouse, keyboard, touch and tablet types. It
@@ -224,8 +229,8 @@ prevent access to other devices.
 Shmif is built around one guaranteed and additional "possible, but optional"
 segments that can be negotiated to cover a number of audio and video
 sub-buffers. This design is to allow more memory mapped resources, to minimise
-the number of system calls used to transfer data, the number of file
-descriptors that needs to be held, to reduce the set of system calls that
+the number of allocations and system calls used to transfer data, the number of
+file descriptors that needs to be held, to reduce the set of system calls that
 can't be sandboxed away after initial setup and hopefully reach zero-extra-copy
 GPU texture synchs (pinned memory etc).
 
