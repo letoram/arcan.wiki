@@ -18,6 +18,7 @@
 ### Platform
 * OpenBSD: added mouse support
 * Egl-Dri: swap-GPU slot added to db- based configuration
+* SDL2: improved keyboard and mouse support
 
 ### Tools/VRbridge
 * Initial support for OpenHMD
