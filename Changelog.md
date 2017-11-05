@@ -14,6 +14,8 @@
 ### Terminal/Tui
 * Support for ligatures improved
 * Highlighting/Inverse/Full-Block cursor changed for better visibility
+* Added controls to "screenshot" the current window into a new (input label: COPY_WINDOW)
+* Copy Windows can be set to be the primary clipboard receiver (input label: SELECT_TOGGLE)
 
 ### Platform
 * OpenBSD: added mouse support
