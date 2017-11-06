@@ -32,6 +32,7 @@
 * Fixes to subsurface allocations
 * -egl-shm argument added, perform shm->dma_buf conversion in bridge to offload server
 * single exec mode (arcan-wayland -exec /my/bin) for strong separation between clients
+* add support for rebuilding client (crash recovery and migration)
 
 ## 0.5.3
 ### Engine
