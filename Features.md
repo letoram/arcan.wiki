@@ -8,8 +8,8 @@ This page attempts to give an overview of the features present in the engine:
  * 3D models
  * Selection/Picking
  * Asynchronous processing
- * Multi-tiered Scene-graph
- * Text Rendering (with emojii)
+ * Multi-tiered Scene-graph (transparent save-deallocate, resume)
+ * Text Rendering (with emoji)
 
 ## System:
  * Lua scripting (controls I/O routing, window placement, connection management, ...)
@@ -20,7 +20,7 @@ This page attempts to give an overview of the features present in the engine:
  * API for custom text user interfaces
  * Server crash recovery
  * Script switching (handover in case of script errors)
- * Crash Recovery
+ * Script Crash Recovery
  * Protocol service for Xorg
  * Protocol service for Wayland
  * Opt-in external support for: Clipboard-management, Color control, Input injection
@@ -31,8 +31,8 @@ This page attempts to give an overview of the features present in the engine:
  * Power state controls
  * Multi-DPI rendering
  * Head Mounted Displays
- * Low Level interfaces (KMS/GBM)
- * High Level interfaces (SDL)
+ * Low Level interfaces (EGL/KMS/GBM, EGL/BCM)
+ * High Level interfaces (SDL, SDL2)
 
 ## Audio:
  * Streaming
@@ -41,13 +41,13 @@ This page attempts to give an overview of the features present in the engine:
 
 ## Multimedia:
  * Video decode
- * Video encode/streaming
+ * Video encode/streaming/ocr
 
 ## Input:
  * Multiple keyboards, mice
  * Joysticks
- * Touch, Tablet
- * Special sensors (positional, ...)
+ * Touch Display, Drawing Tablet
+ * Special sensors (IMU positional, ...)
  * Hotplug
 
 ## Networking:
@@ -55,7 +55,6 @@ This page attempts to give an overview of the features present in the engine:
  * LAN discovery / message passing
 
 ## Misc:
- * Support for VR devices
  * Dedicated QEMU backend
  * Dedicated SDL2 backend
  * Dedicated Libretro backend
