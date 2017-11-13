@@ -2,7 +2,8 @@
 ### Engine
 * VR support now covers the full path from bridge communicating metadata and limb
   discovery/loss/map/updates.
-* (71939f) -0,-1 pipes and filters input setup added
+* (71939f) -0,-1 pipes and filters input setup added, covered in
+  [AWK for Multimedia](https://arcan-fe.com/2017/10/05/awk-for-realtime-multimedia/).
 
 ### Lua
 * New function: define_linktarget used to create an offscreen render pipeline that
