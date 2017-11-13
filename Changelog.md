@@ -9,7 +9,8 @@
   is tied to the pipeline of another rendertarget.
 * New function: subsystem_reset used to rebuild subsystems (video only for now) to
   allow live driver upgrades, active GPU switching and so on - without losing state
-* Update function: camtag_model, change to allow forcing destination rendertarget
+* Updated function: camtag_model, change to allow forcing destination rendertarget
+* Updated function: image_tesselation, expose index access
 
 ### Terminal/Tui
 * Support for ligatures improved
