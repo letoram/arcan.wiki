@@ -36,6 +36,9 @@
 * single exec mode (arcan-wayland -exec /my/bin) for strong separation between clients
 * add support for rebuilding client (crash recovery and migration)
 
+### Tools/Netproxy
+* First draft version, will be the main focus of the 0.6- series of releases.
+
 ## 0.5.3
 ### Engine
 * Refactored frameserver- spawning parts to cut down on duplicated code paths and make
