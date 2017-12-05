@@ -4,6 +4,7 @@
   discovery/loss/map/updates.
 * (71939f) -0,-1 pipes and filters input setup added, covered in
   [AWK for Multimedia](https://arcan-fe.com/2017/10/05/awk-for-realtime-multimedia/).
+* format-string render functions extended with vid-subimage blit
 
 ### Lua
 * New function: define_linktarget used to create an offscreen render pipeline that
@@ -12,6 +13,7 @@
   allow live driver upgrades, active GPU switching and so on - without losing state
 * Updated function: camtag_model, change to allow forcing destination rendertarget
 * Updated function: image_tesselation, expose index access
+* Updated function: render_text, added evid,w,h and Evid,w,h,x1,y1,x2,y2
 
 ### Terminal/Tui
 * Support for ligatures improved
@@ -33,7 +35,7 @@
 ### Tools/Waybridge
 * Fixes to subsurface allocations
 * -egl-shm argument added, perform shm->dma_buf conversion in bridge to offload server
-* single exec mode (arcan-wayland -exec /my/bin) for strong separation between clients
+* single exec mode (arcan-wayland -exec /my/bin) for stronger separation between clients
 * add support for rebuilding client (crash recovery and migration)
 
 ### Tools/Netproxy
