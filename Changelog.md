@@ -46,7 +46,7 @@
 * Fixes to subsurface allocations
 * -egl-shm argument added, perform shm->dma_buf conversion in bridge to offload server
 * single exec mode (arcan-wayland -exec /my/bin) for stronger separation between clients
-* add support for rebuilding client (crash recovery and migration)
+* add support for rebuilding client (crash recovery and migration) described in [https://arcan-fe.com/2017/12/24/crash-resilient-wayland-compositing/](crash-resilient wayland compositing)
 * basic seccomp syscall filtering
 
 ### Tools/Netproxy
