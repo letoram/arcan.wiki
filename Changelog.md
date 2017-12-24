@@ -5,6 +5,7 @@
 * (71939f) -0,-1 pipes and filters input setup added, covered in
   [AWK for Multimedia](https://arcan-fe.com/2017/10/05/awk-for-realtime-multimedia/).
 * format-string render functions extended with vid-subimage blit
+* generate GUIDs for launched frameservers
 
 ### Lua
 * New function: define_linktarget used to create an offscreen render pipeline that
@@ -14,6 +15,13 @@
 * Updated function: camtag_model, change to allow forcing destination rendertarget
 * Updated function: image_tesselation, expose index access
 * Updated function: render_text, added evid,w,h and Evid,w,h,x1,y1,x2,y2
+* Updated function: launch_avfeed, added guid as return
+* Forward current cached GUID on device hint
+
+### SHMIF
+* Persist GUID across migration
+* Allow incoming devicehint events to update 'last known guid' 
+* Removed reconnect backoff delay
 
 ### Terminal/Tui
 * Support for ligatures improved
@@ -22,6 +30,8 @@
 * Copy Windows can be set to be the primary clipboard receiver (input label: SELECT_TOGGLE)
 
 ### Platform
+* Add preinit stage to event and video subsystems for acquiring / dropping privileges
+* Added chacha20 csprng and cipher
 * OpenBSD: added mouse support
 * Egl-Dri: swap-GPU slot added to db- based configuration
 * SDL2: improved keyboard and mouse support
@@ -37,6 +47,7 @@
 * -egl-shm argument added, perform shm->dma_buf conversion in bridge to offload server
 * single exec mode (arcan-wayland -exec /my/bin) for stronger separation between clients
 * add support for rebuilding client (crash recovery and migration)
+* basic seccomp syscall filtering
 
 ### Tools/Netproxy
 * First draft version, will be the main focus of the 0.6- series of releases.
