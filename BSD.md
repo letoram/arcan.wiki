@@ -42,9 +42,12 @@ now, so point ARCAN\_INPUT\_KEYMAPS to an existing keymap in
 The OpenBSD port will require a very recent (6.1+, preferably current)
 OpenBSD, and as recent an llvm build as possible.
 
-The VIDEO_PLATFORM=egl-dri configuration should run out of the box, though it
-is likely that it still needs to run as root for unknown reasons (it seems to
-relate to how /dev/drm nodes work, even chown:ing doesn't help).
+The VIDEO_PLATFORM=egl-dri configuration should run out of the box, though it needs
+to either be run as root or set SUID in order to access the /dev/drm, chowning the
+device nodes themselves doesn't work. This setup mimics what xenocara is doing for
+privilege separation, and you can verify this yourself by checking the main entry
+point (first call to a platform\_device\_open which leads to
+src/platform/openbsd/open.c which re-uses the xenocara privsep.c code).
 
 Getting Xarcan to build is a bit of a hurdle due to Xenocara being part of the
 system base packages and thus isn't split up into packages that can easily be
