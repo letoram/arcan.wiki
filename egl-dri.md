@@ -14,6 +14,9 @@ If the environment variable for a specific config key is set, it will take
 precedence over a possible database entry. Run arcan without any arguments to
 see a list of configuration keys that the current build supports.
 
+If no environment or database configuration is set, the engine will simply
+try and grab whatever gpu devices it can find. 
+
 [Nvidia-binary](#nvidia) specific details.
 
 **First**, since it is built around the drm/kms infrastructure it requires a
@@ -34,6 +37,9 @@ Note that some device node creation setups will not give you a deterministic
 allocation for cardN with multiple GPUs, fantastic. There has also been some
 reported success by having the cardN in the group arcan will be run as, and having
 the renderD nodes in a group that untrusted clients can access.
+
+IF you SUID the binary, it will perform the drmMaster dance immediately on the devices
+that it would try and open on a normal setup - and thereafter drop privileges.
 
 The corresponding (linux) event backend *deliberately* avoids udev. Either give
 the user arcan is running as access to the /dev/input set of nodes (usually by
