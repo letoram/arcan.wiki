@@ -47,6 +47,8 @@ advantages of this approach here are:
    performed inside the bridge process rather than inside the main server.
 
 Along with my favourite reason, no-one else is doing it this way.
+Some of the benefits of this approach has started to show, illustrated with
+the article [Crash-Resilient Wayland Compositing](https://arcan-fe.com/2017/12/24/crash-resilient-wayland-compositing/).
 
 # Big Hurdles
 The model used in Wayland counteracts many of the decisions made in shmif-
