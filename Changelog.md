@@ -1,4 +1,21 @@
-## 0.5.4 (ongoing)
+## 0.5.5
+## Engine
+* Started reworking all synchronisation and platform interfaces to get rid of the
+  old 'poll -> update -> vsynch' scheduling to support multithread/multiGPU load
+  balancing and processing as well as consolidate all synch- strategies,
+  see engine/arcan_conductor.c
+
+## Lua
+* Switched the default careful usermask to match usermask
+
+## Packaging
+* arcan, arcan-wayland, aclip, aloadimage, arcan, durden, ... now have voidlinux
+  packages, see github.com/letoram/void-packages branch:arcan
+
+## Waybridge
+* Added support for xdg_wm_base protocol
+
+## 0.5.4
 ### Engine
 * VR support now covers the full path from bridge communicating metadata and limb
   discovery/loss/map/updates.
