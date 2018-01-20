@@ -4,9 +4,12 @@
   old 'poll -> update -> vsynch' scheduling to support multithread/multiGPU load
   balancing and processing as well as consolidate all synch- strategies,
   see engine/arcan_conductor.c
+ * added support for sliced vstores (cubemap, 3d texture)
 
 ## Lua
 * Switched the default careful usermask to match usermask
+* updated function, build_3dbox - added face split option
+* new function, image_storage_slice - for converting and synching a sliced store
 
 ## Packaging
 * arcan, arcan-wayland, aclip, aloadimage, arcan, durden, ... now have voidlinux
