@@ -51,6 +51,7 @@ function(source, status)
        vr_map_limb(source, camera, status.id, false, true)
     end
 end)
+```
 
 Now, when the VR bridge is started and the hmd device discovers the HMD (exposed as neck limb) we
 create an association between orientation of the limb and the orientation of our camera.
