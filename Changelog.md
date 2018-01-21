@@ -10,6 +10,8 @@
 * Switched the default careful usermask to match usermask
 * updated function, build_3dbox - added face split option
 * new function, image_storage_slice - for converting and synching a sliced store
+* new function + builtin uniform, rendertarget_id => rtgt_id - for distinguishing
+  between target rendertarget at the shader stage
 
 ## Packaging
 * arcan, arcan-wayland, aclip, aloadimage, arcan, durden, ... now have voidlinux

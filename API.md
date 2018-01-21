@@ -191,8 +191,13 @@ be reassigned.
 | rendertarget\_vids         | retrieve the current pipeline
 | rendertarget\_detach/attach| modify the pipeline
 | rendertarget\_reconfigure  | modify output properties
+| define\_linktarget         | rendertarget with a pipeline derived from another
+| rendertarget\_forceupdate  | immediately process the drawing pipeline of a RT
 | recordtarget\_gain         | change audio mixing for a source in a recordtarget
 | rendertarget\_noclear      | save memory bandwidth when a full- clear is not needed
+| rendertarget\_reconfigure  | reconfigure densities, force reraster of vector assets
+| rendertarget\_vids         | enumerate vids associated with a rendertarget pipeline
+| rendertarget\_id           | tag the rendertarget with a uniform accessible id
 
 ### Global Graphics State
 
@@ -215,6 +220,7 @@ be reassigned.
 | storepop\_video\_context   | Restored context gets vid with RTT of the previous one
 | system\_defaultfont        | Define the font that \\f,0 would resolve to
 | set\_context\_attachment   | Change which rendertarget new objects are attached to
+| video\_displaygamma        | Access, share or modify display color lookup tables
 
 ### Properties
 Routines for querying / resolving object state. Many of these functions take a time
@@ -226,6 +232,7 @@ argument in order to resolve future states according to current transformation c
 | image\_surface\_resolve\_properties  | Apply transforms and get state
 | image\_surface\_properties           | Return local (non-transformed) state
 | image\_storage\_properties           | Apply backing store information
+| image\_storage\_slice                | Create a sliced store for cubemaps and 3dtextures
 | image\_hit                           | Used for collision detection
 | pick\_items                          | Used for collision selection
 | image\_surface\_initial\_properties  | For restoring initial state
@@ -278,14 +285,17 @@ define\_recordtarget. Will change in 0.6-0.7 releases.
 | rotate3d\_model    | except they take additional arguments for Z value and
 | orient3d\_model    | nudge being replaced with forward/strafe based on view
 | scale3d\_model     | and up vectors.
-| forward3d\_model   |
-| strafe3d\_model    |
+| forward3d\_model   | Move along the view vector
+| strafe3d\_model    | Move relative to the cross between the view and up vector
+[ step3d\_model      | Combine forward and strafe motion
 | camtag\_model      | Convert a 3d model into a camera
 | build\_3dplane     | Generate basic meshes
-| build\_3dbox       |
-| build\_pointcloud  |
-| scale\_3dvertices  |
-| swizzle\_model     |
+| build\_3dbox       | Generate a cube or rectangular box
+| build\_cylinder    | Generate a cylinder model wit or without endcats
+| build\_sphere      | Generate a sphere or a hemisphere
+| build\_pointcloud  | Generate a model based on a number of points
+| scale\_3dvertices  | apply a destructive transform to all vertices
+| swizzle\_model     | Flip primitive vertice winding direction
 
 ### System and Device Control
 This class of functions is especially relevant to track or monitor, filtering them
@@ -395,8 +405,8 @@ header for details.
 | bond\_target                  | (E/D) Both targets need snapshot and same format
 | reset\_target                 | (E) hint only
 | target\_displayhint           | (E) hint on desired resolution
-| target\_devicehint            | (E) migrate connection point or GPU
 | target\_fonthint              | (E/D) send font information
+| target\_devicehint            | (ED) switch accelerated graphics device or connection path
 | target\_updatehandler         | Replace active callback- function
 | target\_framemode             | (E) Hint on frame-delivery (synch, skipping)
 | target\_verbose               | Emit more / detailed events with frame delivery
