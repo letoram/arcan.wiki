@@ -4,8 +4,8 @@ Dissemination:
 * [Scripting Slides](https://speakerdeck.com/letoram/arcan-developer-intro)
 
 Principal Articles:
-* [https://arcan-fe.com/2017/10/05/awk-for-realtime-multimedia/](AWK for Multimedia)
-* [https://arcan-fe.com/2017/04/17/one-night-in-rio-vacation-photos-from-plan9/](One Night in Rio: Vacation Photos from Plan9)
+* [AWK for Multimedia](https://arcan-fe.com/2017/10/05/awk-for-realtime-multimedia/)
+* [One Night in Rio: Vacation Photos from Plan9](https://arcan-fe.com/2017/04/17/one-night-in-rio-vacation-photos-from-plan9/)
 
 Generic Information:
 * [Roadmap](wiki/roadmap)
