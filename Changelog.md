@@ -12,6 +12,8 @@
 * new function, image_storage_slice - for converting and synching a sliced store
 * new function + builtin uniform, rendertarget_id => rtgt_id - for distinguishing
   between target rendertarget at the shader stage
+* new functions for 3d mesh and navigation: build_sphere, build_cylinder, step3d_model
+* updated 3d motion functions to accept interpolation function arguments
 
 ## Packaging
 * arcan, arcan-wayland, aclip, aloadimage, arcan, durden, ... now have voidlinux
