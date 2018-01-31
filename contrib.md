@@ -27,19 +27,17 @@ tool here). Code-style/comment/formatting nit-picking patches.
 | ADEV | Support scripts needed    | Extend/Generalize multidisplay support from durden with postproc. ||
 | ADEV | IME cleanup               | Internationalisation IMEs for asian/arabic/etc. languages. ||
 | HDEV | Integration support       | Scripts for scanning/populating/managing database ||
-| HDEV | Launching wrapper         | User-friendlier env. var and path scanning / setup ||
 | LDEV | Vulkan AGP | The graphics/shader abstraction (AGP) is currently GLES2/3/GL21 ||
 | LDEV | Software AGP | A SSE/Neon optimized implementation of the graphics backend ||
 | LDEV | BCOM SHMIF Backend | Extend the shmif- backends with globalImageBRCM support ||
 | LDEV | Windows port resurrection | Switch to midipix or the posix- emulation mode ||
-| LDEV | Update SDL1.2 platform    | Migrate to SDL2 for multi-window etc. support ||
-| LDEV | Wayland server platform   | Protocol Service Tool | [Underway, Git] |
+| LDEV | Wayland server platform   | Protocol Service Tool | [Underway, Git]
 (https://github.com/letoram/arcan/tree/waybridge) ||
 | LDEV | Dec/Enc frameserver | Complement / replace existing default or simpler alternatives needed ||
 | LDEV | Remoting frameserver | Alternate implementations for protocols (RDP, SPICE) - or designing new)||
-| LDEV | More robust hijack libs | X11(+GLX), libpulse ||
 | LDEV | QEmu backend | Missing working Virgil/Audio/State-control | [Underway, Git](https://github.com/letoram/qemu) |
 | LDEV | SDL2 backend | Clipboard / Quality work | [Underway, Git] (https://github.com/letoram/SDL2 ) |
+| LDEV | More robust hijack libs | X11(+GLX), libpulse ||
 | LDEV | Improve Lua debugging | Debug traceback on crash should include arguments |
 
 In addition, "drive-by" patches are usually appreciated, with the exception of
