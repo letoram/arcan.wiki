@@ -16,11 +16,18 @@
 * updated 3d motion functions to accept interpolation function arguments
 
 ## Packaging
-* arcan, arcan-wayland, aclip, aloadimage, arcan, durden, ... now have voidlinux
-  packages, see github.com/letoram/void-packages branch:arcan
+* voidlinux - packages upstreamed for (arcan, durden, arcan-wayland, xarcan, aclip, aloadimage)
+
+## Platform
+* restructure to allow more complicated accelerated handle passing
+* egl-dri: tty- switch regression fix
+
+## Shmif
+* devicehint- now carries metadata about accepted buffer formats
 
 ## Waybridge
 * Added support for xdg_wm_base protocol
+* eglSwapBuffer() client livelock race fixed
 
 ## 0.5.4
 ### Engine
