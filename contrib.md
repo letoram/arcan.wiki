@@ -31,12 +31,11 @@ tool here). Code-style/comment/formatting nit-picking patches.
 | LDEV | Software AGP | A SSE/Neon optimized implementation of the graphics backend ||
 | LDEV | BCOM SHMIF Backend | Extend the shmif- backends with globalImageBRCM support ||
 | LDEV | Windows port resurrection | Switch to midipix or the posix- emulation mode ||
-| LDEV | Wayland server platform   | Protocol Service Tool | [Underway, Git]
-(https://github.com/letoram/arcan/tree/waybridge) ||
+| LDEV | Wayland server platform   | Protocol Service Tool | [Underway, Git](https://github.com/letoram/arcan/tree/waybridge) |
 | LDEV | Dec/Enc frameserver | Complement / replace existing default or simpler alternatives needed ||
 | LDEV | Remoting frameserver | Alternate implementations for protocols (RDP, SPICE) - or designing new)||
 | LDEV | QEmu backend | Missing working Virgil/Audio/State-control | [Underway, Git](https://github.com/letoram/qemu) |
-| LDEV | SDL2 backend | Clipboard / Quality work | [Underway, Git] (https://github.com/letoram/SDL2 ) |
+| LDEV | SDL2 backend | Clipboard / Quality work | [Underway, Git](https://github.com/letoram/SDL2 ) |
 | LDEV | More robust hijack libs | X11(+GLX), libpulse ||
 | LDEV | Improve Lua debugging | Debug traceback on crash should include arguments |
 
