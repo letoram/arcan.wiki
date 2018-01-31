@@ -1,3 +1,12 @@
+## Existing Packages
+The following distributions carry arcan and some related projects as packages
+today and may be used as templates for others:
+
+| distribution | package-names | source link |
+| ------------ | ------------- | ----------- |
+| [voidlinux](https://www.voidlinux.eu) | arcan, xarcan, arcan-wayland, aclip, aloadimage, durden | [pull-req](https://github.com/voidlinux/void-packages/pull/11095) |
+
+## About
 Be warned that Arcan is difficult to package and integrate into a distribution
 although not as painful as Xorg, but we are talking about working with many
 decades of system integration legacy that is in partial conflict with everything
@@ -119,51 +128,6 @@ crash dumps.
 
 These are just some test- steps that have been reported to lead to successful
 local from-source builds in various distributions:
-
-*Voidlinux*
-
-    (for main project)
-    xbps-install -Su
-    xbps-install git cmake libdrm libgbm libGL libEGL make gcc libdrm-devel MesaLib-devel
-
-    >important< mesa-intel-dri etc. depending on hardware.
-
-    (for frameserver support, role = base : build) 
-        decode =  libvlc : libvlc-devel
-        encode =  libavcodec, libavdevice, libavfilter, libavformat,
-                  libavresample, libavutil, libpostproc, libswresample,
-                  libswscale, liblzma, bzip2 : ffmpeg-devel bzip2-devel liblzma-devel
-        remoting = libvncserver : libvncserver-devel
-
-        user/service needs access to:
-            input, video, audio
-
-        and setup-script should probably create:
-            ~/.arcan  (~/.arcan/resources ~/.arcan/appl) 
-
-        git clone https://github.com/letoram/arcan.git
-        git clone https://github.com/letoram/durden.git
-        cd arcan/external/git
-        ./clone.sh
-        cd ../../
-        mkdir build ; cd build
-        cmake -DVIDEO_PLATFORM=egl-dri -DSTATIC_SQLITE3=ON -DSTATIC_FREETYPE=ON -DSTATIC_OPENAL=ON ../src
-
-        (dev packages should probbably provide:
-         libarcan-shmif, libarcan-shmif-devel)
- 
-        arcan-xorg (see README in git for configure arguments):
-        need autotools to build.
-            xorg-util-macros
-            font-util
-            libtool
-            pkgconf
-            pixman-devel
-            pkg-config
-            xorg-server-devel
-
-        waybridge:
-             wayland-devel 
 
 ### Database setup:
 
