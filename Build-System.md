@@ -52,10 +52,19 @@ The following annotated nonsense- code attempts to illustrate most of the conven
  * 
  * Split at 80 width, linefeed and increment indent one step, no
  * space-padding to get some weird alignment. Assume 2- character tabstop
- * and tabs for indentation.
+ * and tabs for indentation. Try to organize so overflown arguments
+ * "grow" the block, e.g.
+ * 
+ * void myfun(int dont, int do, int this,
+ *   int dude){}
+ * 
+ * vs 
+ * 
+ * void myfun(int do,
+ *   int do, int this, int dude){}
  */
-arcan_errc fun(char* args[], size_t n_args, struct dont_typedef_structs a,
-  int max_three_tier, int tab_indent)
+arcan_errc fun(char* args[], size_t n_args,
+  struct dont_typedef_structs a, int max_three_tier, int tab_indent)
 {
 /* AVOID: multiple declarations, rather declare close to use and
  * pointer * goes with type not symbol */
