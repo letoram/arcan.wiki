@@ -6,6 +6,7 @@ Dissemination:
 Principal Articles:
 * [AWK for Multimedia](https://arcan-fe.com/2017/10/05/awk-for-realtime-multimedia/)
 * [One Night in Rio: Vacation Photos from Plan9](https://arcan-fe.com/2017/04/17/one-night-in-rio-vacation-photos-from-plan9/)
+* [Crash Resilient Wayland Compositing](https://arcan-fe.com/2017/12/24/crash-resilient-wayland-compositing/)
 
 Generic Information:
 * [Roadmap](wiki/roadmap)
