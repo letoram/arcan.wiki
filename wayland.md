@@ -105,66 +105,8 @@ of unknown-until-accidentally-activated features and a smorgasbord of viable
 attack surface.
 
 ## Client- Side Decorations
-Arcan assumes server-side decorations by default, but clients can negotiate
-for more in certain conditions. A client may request a subsegment of the type
-that fills the role of titlebar, mouse cursor, icon and so on - but that
-request may always be rejected if it does not fit the window management model
-in use. A segment request is necessarily typed and accept/reject act as
-allocation and feature negotiation in one. The default policy, unless explicitly
-allowed by the running scripts, is to reject such requests.
 
-As a compromise, there is the mechanism to specify the active viewport of a
-segment so that it is a matter of tweaking texture coordinates and pointer
-device coordinations to get rid of shadows, borders and morbidly obese
-titlebars. This might've been solvable with a protocol extension to get those
-values, or, since the running Arcan scripts know that a segment is bound to a
-Wayland client, and, while mourning the loss of consistency, just ignore
-drawing the decorations that the window management model dictates. 
-
-Drawing window decorations on the server side is trivial because the graphics
-code is needed anyhow to fill the vacuum between clients in anything but the
-most trivial of window managers. On the client, it means using a side-channel
-to synchronise style and behaviour between stakeholders of different origin or
-accepting inconsistency in the most basic of UI features. In addition, it introduces
-performance penalties in situations where the decorations push the frequently
-updated (video in a window or a VM guest console) contents to appear in memory
-on poorly aligned offsets and streaming sub-texture uploads (non-trivial performance
-considerations there, thresholds for PBO or synch- glSubTexImage2D based on
-dirty/clean pixel ratio). Worse, it also introduces ugly bleed, blur or aliasing
-in scaling and mipmapping operations which degrades quality in preview- windows,
-scaled recording, sharing, VR/3D UIs etc. 
-
-Outside the quality and performance aspect, we have protocol complexity, window
-management style collisions and security issues. The security parts means that since
-the server side contributes nothing to the visual identity of the client, you
-can't use decorations to indicate trust- domain or origin (e.g. border color in Qubes);
-any client can be proxied and used as a 'mimic' in order to target and steal data.
-
-To combat the problems with mixed content attributes/content origin on the
-same surface, Wayland introduces the notion of subsurfaces, surface and subsurface
-synchronisation and ordering - though this solution would waste notable memory and memory
-bandwidth instead as the decoration surface itself will be rather empty (or be comprised
-of 4+ subsurfaces that make synchronisation during drag-resize and similar operations
-complicated or race condition prone), lend itself to overdraw or unnecessarily
-evaluated fragments, likely with blending enabled due to shadows with alpha,
-and necessarily larger than the relevant contents. In addition, each surface can
-be annotated with a number of regions that indicate if they are opaque, input etc.
-so that the compositor can chose to partially disable blending operations.
-Contrary to their name, subsurface are not clipped, meaning that they are free
-to extend the confines of their parent surface and only by considering the circumference
-of the subsurfaces do you know the size of the window. In principle, this can be worked
-around with the VIEWPORT- hint events, but it makes window management modes like
-tiling a lot more complicated - and it can very likely be exploited to steal input.
-
-Then comes protocol and window management complications. Now the window manager
-has to communicate more state to the client; there need to be definitions about
-'what is maximized, minimized, fullscreen' state so the client can waste a
-buffer update drawing the right icons in the titlebar while also updating the
-mouse cursor to reflect the possible drag action. As an effect, all window-
-management actions now become latency-sensitive as they require at least a 
-full roundtrip, hurting the option for network transparency - and since you have
-no guarantee that a client won't stop responding, also need to provide alternative
-window management modes for move and resize server-side.
+This is covered by the article [Argumenting Client Side Decorations](https://arcan-fe.com/2018/01/27/argumenting-client-side-decorations/)
 
 ## Input Model
 This one is really painful. Shmif support analog, digital, touch and translated
