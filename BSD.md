@@ -43,11 +43,10 @@ The OpenBSD port will require a very recent (6.1+, preferably current)
 OpenBSD, and as recent an llvm build as possible.
 
 The VIDEO_PLATFORM=egl-dri configuration should run out of the box, though it needs
-to either be run as root or set SUID in order to access the /dev/drm, chowning the
-device nodes themselves doesn't work. This setup mimics what xenocara is doing for
-privilege separation, and you can verify this yourself by checking the main entry
-point (first call to a platform\_device\_open which leads to
-src/platform/openbsd/open.c which re-uses the xenocara privsep.c code).
+to either be run as root or set SUID in order to access /dev/drm and others, chowning
+the device nodes themselves doesn't work. This setup is similar to what xenocara is doing
+for privilege separation, and you can verify this yourself by checking the main entry
+point (first call to a platform\_device\_open which leads to src/platform/linux/open.c)
 
 Getting Xarcan to build is a bit of a hurdle due to Xenocara being part of the
 system base packages and thus isn't split up into packages that can easily be
@@ -55,8 +54,6 @@ reused. The following configuration works (if you take the time to manually buil
 and install the required dependencies from source, eg. dri2proto, glproto, libX11,
 libXext, libXfont, libpciaccess, libxtrans, pixman, x11proto, Xutil, all of which
 can be found on the freedesktop xorg git.
-
-The following configure command worked on my setup:
 
     ./configure --with-xkb-bin-directory=/usr/X11R6/bin --enable-kdrive --enable-xarcan
          --disable-xorg --disable-xnest --disable-xvfb --disable-glamor --enable-glx
@@ -67,7 +64,8 @@ have the corresponding arcan-shmif related pc files be moved to wherever it is s
 on your system.
 
 Glamor is currently disabled in this build since I havn't figured out how to get the
-accelerated shmif- backend up and running on the adaptation of drm used in OpenBSD.
+accelerated shmif- backend up and running on the adaptation of drm used in OpenBSD,
+The kernel port seems to be missing support for render nodes and dma-buffers.
 
 There are still some issues with xkb and interpretation of keycodes coming from arcan,
 chances are that either there has to be some other patching done to inject into the
