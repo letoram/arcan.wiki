@@ -40,13 +40,14 @@ now, so point ARCAN\_INPUT\_KEYMAPS to an existing keymap in
 
 # OpenBSD <a name="openbsd"/>
 The OpenBSD port will require a very recent (6.1+, preferably current)
-OpenBSD, and as recent an llvm build as possible.
+OpenBSD, and as recent an llvm build as possible. It tries to grab keyboard layout and
+so on from the current active wscons.
 
 The VIDEO_PLATFORM=egl-dri configuration should run out of the box, though it needs
 to either be run as root or set SUID in order to access /dev/drm and others, chowning
 the device nodes themselves doesn't work. This setup is similar to what xenocara is doing
 for privilege separation, and you can verify this yourself by checking the main entry
-point (first call to a platform\_device\_open which leads to src/platform/linux/open.c)
+point (first call to a platform\_device\_open which leads to src/platform/posix/psep_open.c)
 
 Getting Xarcan to build is a bit of a hurdle due to Xenocara being part of the
 system base packages and thus isn't split up into packages that can easily be
@@ -66,7 +67,3 @@ on your system.
 Glamor is currently disabled in this build since I havn't figured out how to get the
 accelerated shmif- backend up and running on the adaptation of drm used in OpenBSD,
 The kernel port seems to be missing support for render nodes and dma-buffers.
-
-There are still some issues with xkb and interpretation of keycodes coming from arcan,
-chances are that either there has to be some other patching done to inject into the
-path used by wscons, or try and rework into evdev scancodes through yet another table.
