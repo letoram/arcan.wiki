@@ -4,16 +4,26 @@
   old 'poll -> update -> vsynch' scheduling to support multithread/multiGPU load
   balancing and processing as well as consolidate all synch- strategies,
   see engine/arcan_conductor.c
- * added support for sliced vstores (cubemap, 3d texture)
+* added support for sliced vstores (cubemap, 3d texture)
+* rendertarget_ids are now exposed as a uniform (for stereo rendering)
+* ugly 1-tick animation timer discard bug fixed
 
 ## Lua
 * Switched the default careful usermask to match usermask
 * updated function, build_3dbox - added face split option
+* depth function controls added
 * new function, image_storage_slice - for converting and synching a sliced store
 * new function + builtin uniform, rendertarget_id => rtgt_id - for distinguishing
   between target rendertarget at the shader stage
 * new functions for 3d mesh and navigation: build_sphere, build_cylinder, step3d_model
 * updated 3d motion functions to accept interpolation function arguments
+* exit_silent argument added to shutdown so clients switch to recover state
+* displayhint constants fixed for maximized and fullscreen states
+* mesh_shader now behaves like image_shader (string and numerical ids accepted)
+* histogram_impose can now work with row offsets
+* update_handler on frameserver in terminal state will be _fatal rejected
+* load_fail forward fix to asynchronous image loading
+* build_plane now also permits a vertically oriented mesh
 
 ## Packaging
 * voidlinux - packages upstreamed for (arcan, durden, arcan-wayland, xarcan, aclip, aloadimage)
@@ -21,13 +31,39 @@
 ## Platform
 * restructure to allow more complicated accelerated handle passing
 * egl-dri: tty- switch regression fix
+* linux/openbsd: much improved privilege separation support
 
 ## Shmif
 * devicehint- now carries metadata about accepted buffer formats
+* default handlers (when client provides no implementation) for pushed segments are now supported
+
+## Terminal
+* reworked timing code (again)
+* force-push debug segment now provides a default state debug output window
+
+## Decode
+* Add support for starting position hint
+* Noaudio argument added
+* Add default bindings for seek controls
 
 ## Waybridge
 * Added support for xdg_wm_base protocol
 * eglSwapBuffer() client livelock race fixed
+* mouse wheel scrolling fixes
+
+## VRbridge
+* Add support for resetting default "forward" orientation
+
+## Tui
+* subwindow semantics simplified
+* add support for dynamic loading
+
+## Build
+* multiple rpath / osx build fixes
+* add controls for manual disable fsrv archetypes
+* dropped a number of < 3.0 cmake behaviors and bumped required version
+* egl-dri platform now defaults to adding arcan binary suid
+* 
 
 ## 0.5.4
 ### Engine
