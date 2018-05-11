@@ -45,6 +45,7 @@
 * Add support for starting position hint
 * Noaudio argument added
 * Add default bindings for seek controls
+* Add optional (default off) libuvc based webcam access
 
 ## Waybridge
 * Added support for xdg_wm_base protocol
@@ -58,12 +59,14 @@
 * subwindow semantics simplified
 * add support for dynamic loading
 
+## Tools
+* added acfgfs tool to mount durden- like menus as a FUSE filesystem
+
 ## Build
 * multiple rpath / osx build fixes
 * add controls for manual disable fsrv archetypes
 * dropped a number of < 3.0 cmake behaviors and bumped required version
 * egl-dri platform now defaults to adding arcan binary suid
-* 
 
 ## 0.5.4
 ### Engine
