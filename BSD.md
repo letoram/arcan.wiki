@@ -43,6 +43,10 @@ The OpenBSD port will require a very recent (6.1+, preferably current)
 OpenBSD, and as recent an llvm build as possible. It tries to grab keyboard layout and
 so on from the current active wscons.
 
+Depending on your build specifics, you might want to go through the process of cloning
+the special gits (external/git/clone.sh) and build with -DSTATIC_OPENAL=ON as well as
+disabling the JIT, -DDISABLE_JIT=ON to avoid some linking issues.
+
 The VIDEO_PLATFORM=egl-dri configuration should run out of the box, though it needs
 to either be run as root or set SUID in order to access /dev/drm and others, chowning
 the device nodes themselves doesn't work. This setup is similar to what xenocara is doing
