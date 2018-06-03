@@ -1,5 +1,6 @@
 Dissemination:
 * [Technical Overview Presentation (2015-2016)](https://speakerdeck.com/letoram/arcan) [(youtube video)](https://www.youtube.com/watch?v=07nqZIFRDJg)
+* [2018 update to the presentation](https://arcan-fe.com/2018/05/31/revisiting-the-arcan-project/)
 * [Design Slides](https://speakerdeck.com/letoram/arcan-design)
 * [Scripting Slides](https://speakerdeck.com/letoram/arcan-developer-intro)
 
