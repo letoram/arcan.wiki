@@ -1,12 +1,11 @@
 ## 0.5.5
 ## Engine
-* Started reworking all synchronisation and platform interfaces to get rid of the
-  old 'poll -> update -> vsynch' scheduling to support multithread/multiGPU load
-  balancing and processing as well as consolidate all synch- strategies,
-  see engine/arcan_conductor.c
 * added support for sliced vstores (cubemap, 3d texture)
 * rendertarget_ids are now exposed as a uniform (for stereo rendering)
 * ugly 1-tick animation timer discard bug fixed
+* fixed video layer display- duplication bug on crash recovery
+* synchronization layer refactor for future multi-GPU/on-demand and multithreaded
+  client processing
 
 ## Lua
 * Switched the default careful usermask to match usermask
@@ -24,6 +23,12 @@
 * update_handler on frameserver in terminal state will be _fatal rejected
 * load_fail forward fix to asynchronous image loading
 * build_plane now also permits a vertically oriented mesh
+* image_tesselation function now expose depth buffer controls
+* resample_image extended to allow source vstore snapshotting
+* fix to crash recovery being misinterpreted for -b :self
+* open_nonblock now also supports domain sockets
+* new function, rendertarget_range for masking out rendering of objects based on order
+* add EXIT_SILENT option to shutdown() to allow clients to live on after display server shutdown
 
 ## Packaging
 * voidlinux - packages upstreamed for (arcan, durden, arcan-wayland, xarcan, aclip, aloadimage)
@@ -36,6 +41,8 @@
 ## Shmif
 * devicehint- now carries metadata about accepted buffer formats
 * default handlers (when client provides no implementation) for pushed segments are now supported
+* ground work for hidden fallback implementation of force-pushed subsegments
+* last_word mechanism added to communicate a user-readable string for abnormal termination
 
 ## Terminal
 * reworked timing code (again)
@@ -51,6 +58,7 @@
 * Added support for xdg_wm_base protocol
 * eglSwapBuffer() client livelock race fixed
 * mouse wheel scrolling fixes
+* added controls for specifying temp folder prefix in -exec mode
 
 ## VRbridge
 * Add support for resetting default "forward" orientation
@@ -58,6 +66,8 @@
 ## Tui
 * subwindow semantics simplified
 * add support for dynamic loading
+* controls for setting semantic label to color mapping
+* fix to writestr / erase_region dirty- tracking
 
 ## Tools
 * added acfgfs tool to mount durden- like menus as a FUSE filesystem
