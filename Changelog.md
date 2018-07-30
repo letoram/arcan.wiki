@@ -6,6 +6,8 @@
 * fixed video layer display- duplication bug on crash recovery
 * synchronization layer refactor for future multi-GPU/on-demand and multithreaded
   client processing
+* added system scripts namespace for better sharing between projects
+* expose target_flag controls for deferred / script-locked resize control
 
 ## Lua
 * Switched the default careful usermask to match usermask
@@ -29,6 +31,7 @@
 * open_nonblock now also supports domain sockets
 * new function, rendertarget_range for masking out rendering of objects based on order
 * add EXIT_SILENT option to shutdown() to allow clients to live on after display server shutdown
+* resettransform now returns remaining time for each transform slot
 
 ## Packaging
 * voidlinux - packages upstreamed for (arcan, durden, arcan-wayland, xarcan, aclip, aloadimage)
@@ -36,6 +39,7 @@
 ## Platform
 * restructure to allow more complicated accelerated handle passing
 * egl-dri: tty- switch regression fix
+* egl-dri: context management reworked in preparation of threaded/mixed 10-bit/8-bit outputs 
 * linux/openbsd: much improved privilege separation support
 
 ## Shmif
@@ -43,6 +47,8 @@
 * default handlers (when client provides no implementation) for pushed segments are now supported
 * ground work for hidden fallback implementation of force-pushed subsegments
 * last_word mechanism added to communicate a user-readable string for abnormal termination
+* ground work for 'per-scanline' like dirty transfers
+* add helper function, arcan_shmif_handover_exec for delegating subwindows to child processes
 
 ## Terminal
 * reworked timing code (again)
