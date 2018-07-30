@@ -32,6 +32,7 @@
 * new function, rendertarget_range for masking out rendering of objects based on order
 * add EXIT_SILENT option to shutdown() to allow clients to live on after display server shutdown
 * resettransform now returns remaining time for each transform slot
+* improved (debug build only) trace output on script errors in callback
 
 ## Packaging
 * voidlinux - packages upstreamed for (arcan, durden, arcan-wayland, xarcan, aclip, aloadimage)
