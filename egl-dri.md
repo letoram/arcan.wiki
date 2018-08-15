@@ -124,6 +124,14 @@ and that the nouveau driver is blacklisted.
 You will need to load the nvidia-drm module with the modeset=1 argument and set the
 device\_buffer config key to streams as there is currently no working auto-probing.
 
+    modprobe -r nvidia-drm ; modprobe nvidia-drm modeset=1
+
+If no screen appears or the framerate is extremely low, chances are that there is a conflict
+between the linux provided framebuffer (efifb, vesafb) and that you need to both disable those
+in your kernel command-line and set your bios to legacy mode (i.e. no uefi framebuffer). It
+ties into a complicated issue with how there is no decent handover from bios to bootloader to
+OS, and OS might spin a compatibility framebuffer that fights the drivers.
+
 Accelerated clients won't get to use handle/buffer passing either at the moment, we're
 still missing code in shmif/egl-dri to register as a "EGL External Platform interface"
 provider (seems like a decent workaround to the EGL spec though).
