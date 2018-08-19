@@ -18,6 +18,7 @@ Generic Information:
 * [VR Support](wiki/VR-Support)
 
 Use Issues:
+* [Configuration Support](wiki/Configuration-Support)
 * [Linux EGL/KMS Setup](wiki/egl-dri)
 * [BSD specifics](wiki/bsd)
 
