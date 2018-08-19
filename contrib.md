@@ -37,7 +37,6 @@ tool here). Code-style/comment/formatting nit-picking patches.
 | LDEV | QEmu backend | Missing working Virgil/Audio/State-control | [Underway, Git](https://github.com/letoram/qemu) |
 | LDEV | SDL2 backend | Clipboard / Quality work | [Underway, Git](https://github.com/letoram/SDL2 ) |
 | LDEV | More robust hijack libs | X11(+GLX), libpulse ||
-| LDEV | Improve Lua debugging | Debug traceback on crash should include arguments |
 
 In addition, "drive-by" patches are usually appreciated, with the exception of
 small "fixed indentation, spellcheck comments, sanitize language" pedantry.
