@@ -45,4 +45,4 @@ Details on specific internal solutions:
 * [Display-Server Specific Issues](wiki/Engine-Display-Server)
 * [Sharing and Remote Control](wiki/Sharing-and-Remoting)
 * [Input, Accessibility and Internationalization](wiki/Engine-Input)
-* [Rendering, Networking and External Window Managers](wiki/Rendering,-Networking-and-Window-Managers)
+* [Networking](wiki/Networking)
