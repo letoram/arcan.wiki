@@ -5,8 +5,7 @@ as the focus target for the near-future 0.6.x series of releases.
 # High-Level
 
 There are multiple layers that will receive networking support, all as an
-opt-in and provided by (primarily) external tools. The end goal is to
-cover the entire gamut of networking features. These are:
+opt-in and provided by (primarily) external tools. These layers are:
 
 1. [Input Devices](#input)
 2. [Clients](#clients)
@@ -16,7 +15,8 @@ cover the entire gamut of networking features. These are:
 
 A big design difference to other display systems is that Arcan separates
 between a local API (arcan-shmif) that relies on the C ABI of the local OS as
-an overlay on shared mamory - to implement near all of its communcation.
+an overlay on shared memory - to implement near all of its communication.
+
 Accepting some loss in functionality (file-descriptor passing based large
 buffer transfers), all communication can, post initial setup, work without
 any system calls allowing for more precise per-client sandboxing.
@@ -24,32 +24,33 @@ any system calls allowing for more precise per-client sandboxing.
 In [SHMIF](wiki/Shmif) there are some specific considerations that were
 made to favour networking:
 
-1. Audio - Buffer transfer model also include audio data,
+1. Audio - Buffer transfer model also include audio data per allocated
+   container, allowing mixing / device routing to be performed later.
 2. Synchronization tied to allocation - The API and communication is
    asynchronous except for allocations (including resizing) which act as
-	 synchronization barriers.
+   synchronization barriers.
 3. Segment-types - Each segment (losely comparable to a 'Window') carries
    an abstract type ('game', 'media', 'tui', ...) to allow domain specific
-	 compression- and compression- related parameters (bias for latency,
-	 buffering, ...).
+   compression- and compression- related parameters (bias for latency,
+   buffering, ...).
 4. Per-Allocation Density - A segment carries its own, dynamically
    changeable density- and fonts for mixed-DPI output purposes. Migrating
-	 a local client to a networking translation service can thus adapt/alter
-	 its DPI to match that of the remote display server.
+   a local client or even window to a networking translation service can
+   thus adapt/alter its DPI to match that of the remote display server.
 5. Migration - As part of [Crash Resilience]((https://arcan-fe.com/2017/12/24/crash-resilient-wayland-compositing/)
    each client is continuously tested/expected to be able to renegotiate
-	 its allocations on a 'RESET' or 'MIGRATE' event - allowing it to jump
-	 between different display servers, e.g. a main and a local network
-	 proxy.
+   its allocations on a 'RESET' or 'MIGRATE' event - allowing it to jump
+   between different display servers, e.g. a main and a local network
+   proxy.
 6. Connection Points - The ARCAN\_CONNPATH (comparable to X DISPLAY=:number)
    allows for a near infinite number of local shmif servers to be running
-	 in tandem, yet are 'consume-reopen' on use to allow fine-grained rate
-	 control.
+   in tandem, yet are 'consume-reopen' on use to allow fine-grained rate
+   control.
 7. Dynamic Decorations - To avoid mixing content types in the same allocation,
    decorations, e.g. border, shadow, titlebar, scrollbar are server-side
-	 default (including abstract labels for mouse cursors) and thus do not
-	 need to be transfered. Titlebars can be requested to be client provided,
-	 but a client always need to handle the case where such a request is denied.
+   default (including abstract labels for mouse cursors) and thus do not
+   need to be transfered. Titlebars can be requested to be client provided,
+   but a client always need to handle the case where such a request is denied.
 
 These, combined with the libarcan-shmif-server library should be more than
 sufficent to cover all desired networking features.
@@ -100,8 +101,9 @@ extend the buffer packing formats to cover invocations to the format selected
 for [AGP](#agp).
 
 The second, which comes with additional benefits, relates to [TUI](#tui) with
-the built-in terminal emulator as the prime test example. This involves defining
-a packing format (line-attributes for shaping, language and font-metadata) and
+the built-in terminal emulator as the prime test example. It covers getting a
+stronger, more network friendly, middle ground for multimedia- UIs which
+preserve segmentation and has a text-biased packing format.
 
 # Appl-low level ("ALT")
 
@@ -112,9 +114,9 @@ proxy- overrides for all built-in function calls with packing that is derived
 from the documentation.
 
 This allows the Appl to be decoupled from the Lua VM inside the Arcan process
-and moved to a separate local process. The primary use for this is to replicate
-the external WM model from Xorg without the synchronization problems that
-otherwise entail.
+and moved to a separate local process. The primary use for this is to
+replicate the external WM model from Xorg without the synchronization problems
+that otherwise entail.
 
 The secondary use for this is to allow arcan-native appls to run _remotely_ in a
 thin-client like manner, as a fallback if simply tranferring the scripts
@@ -141,7 +143,7 @@ level drawing system called 'agp', with backends in GL21 and GLES3. AGP covers
 about 50 drawing functions and is a minimal subset of the features that
 something like a full GL stack would provide. It carries much less state and
 synchronization than GL, yet provides enough functions for the data
-visualization and rendering done in durden/safespaces and so on.
+visualization and rendering done in durden/safespaces/senseye and so on.
 
 A special arcan build that can act as a local renderer, and a mode switch for
 the normal arcan binary would allow remote low-level remote networked rendering
