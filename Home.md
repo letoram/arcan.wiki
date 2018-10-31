@@ -9,6 +9,7 @@ Principal Articles:
 * [One Night in Rio: Vacation Photos from Plan9](https://arcan-fe.com/2017/04/17/one-night-in-rio-vacation-photos-from-plan9/)
 * [Crash Resilient Wayland Compositing](https://arcan-fe.com/2017/12/24/crash-resilient-wayland-compositing/)
 * [Arcan versus Xorg - Approaching Feature Parity](https://arcan-fe.com/2018/10/17/arcan-versus-xorg-approaching-feature-parity/)
+* [Writing a KMScon/Console like WM using Arcan](https://arcan-fe.com/2018/10/31/walkthrough-writing-a-kmscon-console-like-window-manager-using-arcan/)
 
 Generic Information:
 * [Roadmap](wiki/roadmap)
