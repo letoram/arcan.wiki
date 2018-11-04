@@ -64,14 +64,14 @@ The fifth exercise set goes into how objects can share backing store
 with each other as a means for saving memory and making drawing more
 cache friendly.
 
-[Exercise 6: Who, What, Where and When](exercise_8)
+[Exercise 6: Who, What, Where](exercise_6)
 
-The sixth exercise set goes into the art of object picking.
+The sixth exercise set goes into object picking.
 
-[Exercise 7: Shades](exercise_9)
+[Exercise 7: Shades](exercise_7)
 
-The seventh exercise set takes a first glance at GPU based post-processing
-via the use of shaders.
+The seventh exercise set takes a first glance at GPU based
+post-processing via the use of shaders.
 
 ## Intermediate
 
