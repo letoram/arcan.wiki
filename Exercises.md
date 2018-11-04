@@ -38,163 +38,126 @@ has come.
 
 ## Beginner
 
-The first exercise introduces you to loading and displaying images,
-text and single- colored regions, along with first level debugging tools.
-
 [Exercise 1: Hello Image](exercise_1)
 
-The second exercise introduces you to transformation chains:
-_scaling_, _rotation_, _blending_ and how they interact with _interpolation_.
+The first exercise set introduces you to loading and displaying images,
+text and single- coloured regions, along with first level debugging tools.
 
 [Exercise 2: Transforming](exercise_2)
 
-The third exercise takes care of the necessary evil behind getting
-access to input devices and the timing sources available.
+The second exercise set introduces you to transformation chains:
+_scaling_, _rotation_, _blending_ and how they interact with _interpolation_.
 
 [Exercise 3: Getting Control and keeping Time](exercise_3)
 
-The fourth exercise works through how video objects can be connected
-to each-other and which rules and caveats that apply.
+The third exercise set takes care of the necessary evil behind getting
+access to input devices and the timing sources available.
 
 [Exercise 4: Meet the Family](exercise_4)
 
-This fifth exercise works though how a video object can be used as a
-rotating storage that are cycled automatically, for applications e.g.
-animation.
+The fourth exercise set works through how video objects can be connected
+to each-other and which rules and caveats that apply.
 
-[Exercise 5: Framed](exercise_5)
+[Exercise 5: Sharing is Caring](exercise_5)
 
-The sixth exercise takes the first steps towards introducing _shaders_,
-how the rendering rules for each video object can be defined
-programmatically.
+The fifth exercise set goes into how objects can share backing store
+with each other as a means for saving memory and making drawing more
+cache friendly.
 
-[Exercise 6: Shading](exercise_6)
+[Exercise 6: Frame, Set and Match](exercise_6)
 
-The seventh exercise introduces other ways of sharing state and data
-and builds on the 4th exercise, by adding _Null Surfaces_ and _Clones_.
+The sixth exercise set extends on the sharing part with the idea of
+framesets, a way for extending a video object to contain other objects
+inside of it.
 
-[Exercise 7: Sharing is Caring](exercise_7)
+[Exercise 7: Textacular](exercise_7)
 
-The eight exercise goes through how to deal with the details of picking
-objects, this is rather simple for the _curious developer_ perspective and
-somewhat painful for the _engine internals_ one.
+The seventh exercise set goes into some of the text rendering features.
 
 [Exercise 8: Who, What, Where and When](exercise_8)
 
-The ninth exercise covers the rather limited set of audio playback features,
-mainly sample playback and gain control. Later sessions will include source
-recording and other forms of audio routing.
+The eight exercise set goes into the art of object picking.
 
-[Exercise 9: Bleeps and Bloops](exercise_9)
+[Exercise 9: Shades](exercise_9)
+
+The ninth exercise set takes a first glance at GPU based post-processing
+via the use of shaders.
 
 ## Intermediate
 
-Now the gloves are coming off as the basics are in place.
-The first intermediate exercise is that of rendertargets, which cover a
-key mechanism for off-screen rendering (sometimes called render to
-texture) that are used for a number of effects and techniques.
-
 [Exercise 1: Target for rendering](exercise_i_1)
 
-The second exercise extends the topic on shaders by looking at some
-engine built-in uniforms, how to define and set your own, and
-performance considerations.
+Now the gloves are coming off as the basics are in place.
+The first intermediate exercise set is that of rendertargets.
 
 [Exercise 2: 50 Shaders of Grey](exercise_i_2)
 
-The third exercise is the first of several that looks into the concept of
-frameservers, with a longer description on how they are used and for
-which purposes.
+The second exercise set extends the topic on shaders by looking at
+some engine built-in uniforms and how to define your own.
 
 [Exercise 3: Serve me Up](exercise_i_3)
 
-The fourth exercise concern texture coordinate management,
-their defaults and what customized coordinate sets can be used for.
+The third exercise is the first of several that looks into
+the important concept of frameservers.
 
-[Exercise 4: Slice of the Pie](exercise_i_4)
+[Exercise 4: Sampling and Filtering](exercise_i_4)
 
-The fith exercise is about the context stack, and how it relates to
-resource management.
+The fourth exercise set dives into image quality controls.
 
 [Exercise 5: Stacked, Know your Limits](exercise_i_5)
 
-The sixth exercise looks into the, rather basic, set of engine
-features that can be used for rendering 3D scenes.
+The fifth exercise set is about the context stack, and how
+it relates to resource management. 
 
 [Exercise 6: The third Dimensions](exercise_i_6)
 
-The seventh exercise returns to the frameserver concept and shows
-how recordtargets are used for reading back.
+The sixth exercise set looks at the basic set of engine
+features that can be used for rendering 3D scenes.
 
 [Exercise 7: A record for future generations](exercise_i_7)
 
-The eight exercise looks into the more advanced debugging feature
-where a special instance of Arcan is run in order to debug itself.
+The seventh exercise set returns to the frameserver concept and
+shows how recordtargets are used for reading back.
 
-[Exercise 8: Monitoring for Change](exercise_i_8)
+[Exercise 8: Debugging tools and Crash Recovery](exercise_i_8)
+
+The eight exercise set digs into built-in scripts, engine features
+etc. useful to discover problems.
 
 ## Advanced
-The first advanced exercise looks into how frameserver connections are
-made, and the difference between authoritative and
-non-authoritative connections.
-
 [Exercise 1: Target Acquired](exercise_a_1)
 
-The second exercise looks how an odd but potent combination of engine
-features can be used to compare frameserver data against older iterations
-of itself.
+The first advanced exercise set looks into how frameserver connections
+are made, special controls and the difference between authoritative and
+non-authoritative connections.
 
 [Exercise 2: History Trail](exercise_a_2)
 
-The third exercise expands again on the frameserver idea, and covers
-how additional segments can be requested and (rejected or pushed) to an
-existing frameserver, and what this is used for.
+The second exercise set looks how an odd but potent combination of engine
+features can be used to compare frameserver data against older iterations
+of itself.
 
 [Exercise 3: Multiple Segments](exercise_a_3)
 
-The fourth exercise covers frameserver state-management, what events
-to look out for and how state can be explicitly pushed between frameservers.
+The third exercise set expands on the frameserver idea, and covers
+how additional segments can be requested and (rejected or pushed) to an
+existing frameserver, and what this is used for.
 
 [Exercise 4: State of Mind](exercise_a_4)
 
-The fifth exercise covers the special LWA (lightweight-) Arcan build
-where Arcan can be used as an application engine and as a display server.
+The fourth exercise set covers frameserver state-management, what events
+to look out for and how state can be explicitly pushed between frameservers.
 
 [Exercise 5: Arcan-in-Arcan](exercise_a_5)
 
-The sixth exercise covers the networking modes when it comes to listening
-for new connection, discovering new servers and so on (for protocol details,
-see the corresponding Low-Level exercise).
+The fifth exercise set covers the special LWA (lightweight-) Arcan build
+where Arcan can be used as an application engine and as a display server.
 
-[Exercise 6: Networking](Exercise_a_6)
+[Exercise 6: Being Calculated](Exercise_a_6)
 
-## Low Level
+The sixth exercise set digs into other special forms of rendertargets,
+such as calctargets and nulltargets.
 
-The lower level exercises are more varied and slightly more verbose as they
-also describe the surrounding reasoning, design decisions, ...
+[Exercise 7: Display Management](Exercise_a_7)
 
-The first exercise walks through how namespace mapping works, which namespaces
-that are available and how they relate.
-
- [Exercise 1: Deep in Namespace](exercise_ll_1)
-
-The second exercise walks through how the engine is tested and where to add more tests.
-
- [Exercise 2: Testing Limits](exercise_ll_2)
-
-The third exercise goes through how to use the shared memory API.
-
- [Exercise 3: Sharing Memories](exercise_ll_3)
-
-The fourth exercise looks into the PoC hijack library.
- [Exercise 4: Meet Hi-Jack](exercise_ll_5)
-
-The fifth exercise continues the practical networking example with a low-level
-version that details communication protocol, state transfer and discovery.
-
- [Exercise 5: Networking](exercise_ll_6)
-
-The sixth exercise looks into the security model along with support facilities for
-fuzzing.
-
- [Exercise 6: Security](exercise_ll_4)
+The seventh exercise set covers low level display management controls.
