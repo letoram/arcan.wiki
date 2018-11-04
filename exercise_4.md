@@ -80,7 +80,7 @@ _Hint 1:_ Look into _image_parent_ and _image_children_.
 
 ## 6 - Meet Clippy
 
-Last exercise for this set is clipping, where the shape of one object
+The sixth exercise is about 'clipping', where the shape of one object
 is used to define the drawing area of another.
 
 Take the hierarchy from step four, remove the animation time and
@@ -91,6 +91,21 @@ _Note 4:_ Depending on the state of the object and the clipping method,
  the clipping will either be performed using the stencil buffer or
  by manipulating texture coordinates. The latter is much cheaper but
  somewhat limited.
+
+## 7 - Anchoring
+
+The seventh and final exercise covers link anchors. The challenge
+is to use the _link_image_ optional arguments to further control child
+coordinate system.
+
+Without using _move_image_ or _nudge_image_:
+
+Create a green 100x100 square that is centered on the screen. Animate it to
+resize to 200x200 over 100 ticks. Create four 10x10 red squares that stick to
+each of the four corners of the green square.
+
+_Hint 1:_ WORLDID does not work as a ref for _center_image_, but
+think of what _null_surface_ can be used for.
 
 ## Internals Level
 
