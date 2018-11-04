@@ -64,23 +64,13 @@ The fifth exercise set goes into how objects can share backing store
 with each other as a means for saving memory and making drawing more
 cache friendly.
 
-[Exercise 6: Frame, Set and Match](exercise_6)
+[Exercise 6: Who, What, Where and When](exercise_8)
 
-The sixth exercise set extends on the sharing part with the idea of
-framesets, a way for extending a video object to contain other objects
-inside of it.
+The sixth exercise set goes into the art of object picking.
 
-[Exercise 7: Textacular](exercise_7)
+[Exercise 7: Shades](exercise_9)
 
-The seventh exercise set goes into some of the text rendering features.
-
-[Exercise 8: Who, What, Where and When](exercise_8)
-
-The eight exercise set goes into the art of object picking.
-
-[Exercise 9: Shades](exercise_9)
-
-The ninth exercise set takes a first glance at GPU based post-processing
+The seventh exercise set takes a first glance at GPU based post-processing
 via the use of shaders.
 
 ## Intermediate
