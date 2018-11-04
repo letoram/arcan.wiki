@@ -15,7 +15,7 @@ precedence over a possible database entry. Run arcan without any arguments to
 see a list of configuration keys that the current build supports.
 
 If no environment or database configuration is set, the engine will simply
-try and grab whatever gpu devices it can find. 
+try and grab whatever gpu devices it can find.
 
 [Nvidia-binary](#nvidia) specific details.
 
@@ -23,7 +23,7 @@ try and grab whatever gpu devices it can find.
 recent kernel (4.4+), a Mesa/libdrm build that exposes EGL and GL21 with support for
 your graphics card and preferably also render-nodes support (for arcan\_lwa and
 accelerated game frameserver). These prerequisites are similar to what Wayland
-composers like Weston has. MAKE SURE that you have AT LEAST one /dev/dri/card 
+composers like Weston has. MAKE SURE that you have AT LEAST one /dev/dri/card
 node and hopefully also matching renderD nodes. Otherwise you need to fix your
 kernel/driver situation first or you won't get anywhere.
 
@@ -55,7 +55,7 @@ many kHz of bad/broken samples that add a lot of invisible processing overhead.
 
 Keyboard maps, translation and other external notification systems are not part
 of the engine but rather of the running appl, though there is a support script
-(symtable.lua) that most appls tend to use, and this script has some basic map
+(builtin/keyboard.lua) that most appls tend to use, and this script has some basic map
 format. If the engine is built with XKB support, it will try and use XKB to
 translate whenever possible, assuming the related environment variables
 (XKB\_DEFAULT\_LAYOUT, XKB\_DEFAULT\_VARIANT, XKB\_DEFAULT\_MODEL) are set.
@@ -82,7 +82,7 @@ considerably less favour, attention and priority than important use-cases
 **Note**, the platform currently doesn't do any display connector hotplug detection
 (why this isn't provided through the normal device and ioctls but rather resort to
 sysfs scraping is surprising at the least, there might be valid reasons hiding in
-the drivers) and relies on an explicit rescan called from the scripting layer -- 
+the drivers) and relies on an explicit rescan called from the scripting layer --
 which can stall the graphics pipeline for several hundred milliseconds. Durden,
 for instance, permits rescan commands over the command channel named pipe --
 hook that up to some other event layer and you're there. The problem is that

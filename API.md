@@ -434,10 +434,12 @@ troubleshooting some issue.
 | freeze\_image        | Debug build only, abort() on vid- modification
 
 ### Support Scripts
-The default distribution has a series of support scripts. Currently, these are:
+The default distribution has a series of support scripts that are stored in the
+system script path (typically shared/arcan/scripts), reserving the 'builtin'
+folder for accessing these.
 
          benchmark.lua - used for tests/benchmark
          mouse.lua - mouse gesturing
-         symtable.lua - translation table for keysyms to characters / labels
+         keyboard.lua - translation table for keysyms to characters / labels
          composition_surface.lua - crude window manager
          hook/input_playback, input_record - used for testing and demonstration

@@ -36,12 +36,12 @@ The naive and overly simple approach to that particular problem is the
 purpose of this exercise. Find a way to translate the input event handler
 events for keyboard devices, and print a higher-level representation of
 a keyboard button event when a button is released. A sample table
-that can be used can be found in scripts/symtable.lua.
+that can be used can be found in builtin/keyboard.lua.
 
 _Hint 1:_ Look into _system_load_.
 
 _Hint 2:_ The keysym field in the input table fits as an index into the table
-returned from running the symtable script.
+returned from running the keyboard script.
 
 Find keys on your keyboard are problematic, and try to answer why
 those particular keys are mistranslated. The first exercise in this
