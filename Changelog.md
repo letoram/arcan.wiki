@@ -1,3 +1,10 @@
+## 0.5.6
+## Engine
+ * Position fix to anchor_image/center_image when using CR anchor
+## Shmif
+ * segment request extended with split-dir hint
+ * input events extended with eyetracker inputs
+
 ## 0.5.5
 ## Engine
 * added support for sliced vstores (cubemap, 3d texture)
