@@ -1,6 +1,8 @@
 ## 0.5.6
 ## Engine
  * Position fix to anchor_image/center_image when using CR anchor
+ * Automatically switch/re-exec to LWA platform if ARCAN_CONNPATH is detected
+
 ## Shmif
  * segment request extended with split-dir hint
  * input events extended with eyetracker inputs
