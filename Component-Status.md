@@ -23,7 +23,7 @@ audio effect matching, multichannel output configuration, basic synthesis,
 listener device management and control, HRTF (in regards to 3D).
 Planned to change in the 0.6-0.7 phase.
 
-### Special Devices ![](http://progressed.io/bar/85)
+### Special Devices ![](http://progressed.io/bar/90)
 Special devices covers LED controllers, advanced input device such as eye
 trackers, MEMS sensors and a number of assistive devices. Currently, the ones
 usable for VR applications are being added to a separate tool / subsystem.
@@ -44,7 +44,7 @@ things.
 Feature-complete outside possible advanced niche features like splitting/
 merging subtables, Quality Assurance activities remaining.
 
-### Input / Event Model![](http://progressed.io/bar/85)
+### Input / Event Model![](http://progressed.io/bar/90)
 Support scripts for touchpad support (present in durden at the moment) still
 lack some quality and diversity work. The edge cases where connected clients
 stall and their incoming event queue is filled up is still poorly
@@ -65,7 +65,7 @@ especially for malicious use, along with the advanced extensions in terms of
 GPU migration and special data format support e.g. vector and text- buffer
 interpretation.
 
-### TUI ![](http://progressed.io/bar/70)
+### TUI ![](http://progressed.io/bar/80)
 Better multi-window handling with overlay support and integration with
 shmif-server to nest/embed graphical subtasks.
 
@@ -188,20 +188,13 @@ Missing native cursor integration, state management, Virgil support implemented
 but not working / unstable. A lot more experimental things to do here outside
 the normal progression.
 
-### SDL2 ![](http://progressed.io/bar/70)
-Missing integration with more advanced (and rare/new) features like audio
-output, clipboard and multi-window management. A better test set with individual
-compatibility notes should probably be established. A big problem is that many
-applications that use SDL2 ignores a lot of the features it provides in favor
-of setting up side-channels through things like GLX and FMOD.
-
-### Wayland ![](http://progressed.io/bar/50)
+### Wayland ![](http://progressed.io/bar/65)
 See the src/tools/waybridge/README for detailed status. The bigger blocks to
 development right now is the overall quality of toolkits with wayland backend
 support and the immaturity of the ecosystem when it comes to basic engineering
 in terms of verifying compliance and so on. 
 
-### Vrbridge ![](http://progressed.io/bar/15)
+### Vrbridge ![](http://progressed.io/bar/25)
 Basic idea and interface in place, but infinite room for expansion. Treading
 somewhat carefully since Khronos seem to have its sights set for standardization
 in this area.
@@ -214,3 +207,8 @@ video and binary blob management.
 Basic idea, playlist, controls, sandboxing and so-on in place. What's missing
 is advanced color space controls, optional accelerated buffer transfers and
 native support for future HDR formats.
+
+### Arcannet ![](http://pogressed.io/bar/30)
+Event and video transports in place and can be used piped/tunneled through ssh.
+Better compression, audio, binary chunks, subsegments and interleaving
+optimizations needed.
