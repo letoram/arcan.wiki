@@ -7,6 +7,9 @@
  * segment request extended with split-dir hint
  * input events extended with eyetracker inputs
 
+## Tui
+ * COPY_WINDOW feature extended with annotation tools, editing and highlighting
+
 ## 0.5.5
 ## Engine
 * added support for sliced vstores (cubemap, 3d texture)
