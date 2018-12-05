@@ -10,6 +10,10 @@
 ## Tui
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
 
+## Packaging
+ * egl-dri / sdl platform builds can now coexist on the same machine without
+   affecting arcan_lwa and other shmif-ext clients
+
 ## 0.5.5
 ## Engine
 * added support for sliced vstores (cubemap, 3d texture)
