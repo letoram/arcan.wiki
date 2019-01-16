@@ -11,10 +11,15 @@
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
  * Color selection extended with attribute for UI element (status-menu bar)
  * Higher level support widget for text buffer window
+ * Multiple fixes to customised exposed bindings
 
 ## Packaging
  * egl-dri / sdl platform builds can now coexist on the same machine without
    affecting arcan_lwa and other shmif-ext clients
+
+## Platform
+ * egl-dri changes crtc allocation / management to reflect breakage from ~4.15
+ 
 
 ## 0.5.5
 ## Engine
