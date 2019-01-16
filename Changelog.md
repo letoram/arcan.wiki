@@ -9,6 +9,8 @@
 
 ## Tui
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
+ * Color selection extended with attribute for UI element (status-menu bar)
+ * Higher level support widget for text buffer window
 
 ## Packaging
  * egl-dri / sdl platform builds can now coexist on the same machine without
