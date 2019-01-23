@@ -4,7 +4,7 @@
  * Automatically switch/re-exec to LWA platform if ARCAN_CONNPATH is detected
 
 ## Shmif
- * segment request extended with split-dir hint
+ * segment request extended with split-dir and position-dir hints
  * input events extended with eyetracker inputs
 
 ## Tui
@@ -17,9 +17,14 @@
  * egl-dri / sdl platform builds can now coexist on the same machine without
    affecting arcan_lwa and other shmif-ext clients
 
+## Lua
+ * Added focus_target to specify a frameserver that gets latency/synch priority
+   when deciding what to synch to which display
+ * 
+
 ## Platform
  * egl-dri changes crtc allocation / management to reflect breakage from ~4.15
- 
+ * sdl/sdl2 and egl-dri builds can now coexist in the same global install
 
 ## 0.5.5
 ## Engine
