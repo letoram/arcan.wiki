@@ -27,6 +27,7 @@
 ## Platform
  * egl-dri changes crtc allocation / management to reflect breakage from ~4.15
  * sdl2, fixed GL crashes when on linux/mesa drivers
+ * headless platform, provides encode-frameserver virtual display "output"
 
 ## 0.5.5
 ## Engine
