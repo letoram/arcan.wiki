@@ -1,30 +1,32 @@
 ## 0.5.6
 ## Engine
  * Position fix to anchor_image/center_image when using CR anchor
- * Automatically switch/re-exec to LWA platform if ARCAN_CONNPATH is detected
-
+ * Automatically switch/re-exec to _sdl / _lwa depending on env (in X, WL, ...)
+ * Consolidated synchronization strategies from platform into 'conductor'
+ * Conductor gets strategies for latency/powersave (immediate, processing, powersave, adaptive, tight)
+ 
 ## Shmif
  * segment request extended with split-dir and position-dir hints
  * input events extended with eyetracker inputs
+ * keyinput/cursor input dropped (only used by encode-vnc)
 
 ## Tui
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
  * Color selection extended with attribute for UI element (status-menu bar)
- * Higher level support widget for text buffer window
  * Multiple fixes to customised exposed bindings
 
-## Packaging
- * egl-dri / sdl platform builds can now coexist on the same machine without
-   affecting arcan_lwa and other shmif-ext clients
+## Packaging / Build
+ * egl-dri / sdl platform builds can now coexist on the same machine
+ * (egl-dri) BUILD_PRESET=everything added, builds arcan, arcan_sdl, arcan_headless
+ * (egl-dri) HYBRID_SDL, HYBRID_HEADLESS options added
 
 ## Lua
  * Added focus_target to specify a frameserver that gets latency/synch priority
    when deciding what to synch to which display
- * 
 
 ## Platform
  * egl-dri changes crtc allocation / management to reflect breakage from ~4.15
- * sdl/sdl2 and egl-dri builds can now coexist in the same global install
+ * sdl2, fixed GL crashes when on linux/mesa drivers
 
 ## 0.5.5
 ## Engine
