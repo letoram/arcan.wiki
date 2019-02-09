@@ -4,11 +4,13 @@
  * Automatically switch/re-exec to _sdl / _lwa depending on env (in X, WL, ...)
  * Consolidated synchronization strategies from platform into 'conductor'
  * Conductor gets strategies for latency/powersave (immediate, processing, powersave, adaptive, tight)
- 
+ * Event-layer now supports external input drivers (arcan_db add_appl_kv arcan ext_io /path/to/driver)
+
 ## Shmif
  * segment request extended with split-dir and position-dir hints
  * input events extended with eyetracker inputs
  * keyinput/cursor input dropped (only used by encode-vnc)
+ * cleaned up some of the error/status logging
 
 ## Tui
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
