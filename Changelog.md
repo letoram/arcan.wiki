@@ -19,17 +19,20 @@
 
 ## Packaging / Build
  * egl-dri / sdl platform builds can now coexist on the same machine
- * (egl-dri) BUILD_PRESET=everything added, builds arcan, arcan_sdl, arcan_headless
- * (egl-dri) HYBRID_SDL, HYBRID_HEADLESS options added
+ * egl-dri BUILD_PRESET=everything added, builds arcan, arcan_sdl, arcan_headless
+ * egl-dri HYBRID_SDL, HYBRID_HEADLESS options added
 
 ## Lua
  * Added focus_target to specify a frameserver that gets latency/synch priority
    when deciding what to synch to which display
 
 ## Platform
- * egl-dri changes crtc allocation / management to reflect breakage from ~4.15
+ * egl-dri change crtc allocation / management to reflect breakage from ~4.15
  * sdl2, fixed GL crashes when on linux/mesa drivers
  * headless platform, provides encode-frameserver virtual display "output"
+
+## Wayland
+ * arcan-wayland now has basic support for Xwayland, with per X client isolation
 
 ## 0.5.5
 ## Engine
