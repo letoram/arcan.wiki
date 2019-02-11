@@ -21,6 +21,8 @@
  * egl-dri / sdl platform builds can now coexist on the same machine
  * egl-dri BUILD_PRESET=everything added, builds arcan, arcan_sdl, arcan_headless
  * egl-dri HYBRID_SDL, HYBRID_HEADLESS options added
+ * egl+dri nvidia/EGLstreams initialisation/scanout changes for > 385
+ * the simple 'console' window manager is now included in the default install
 
 ## Lua
  * Added focus_target to specify a frameserver that gets latency/synch priority
