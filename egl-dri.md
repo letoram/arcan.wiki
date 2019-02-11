@@ -135,3 +135,7 @@ OS, and OS might spin a compatibility framebuffer that fights the drivers.
 Accelerated clients won't get to use handle/buffer passing either at the moment, we're
 still missing code in shmif/egl-dri to register as a "EGL External Platform interface"
 provider (seems like a decent workaround to the EGL spec though).
+
+The autodetect probing is likely to fail, and chances are you will get no display or simply a
+display where everything runs at a frame per second or so. Try the ARCAN_VIDEO_DEVICE=/dev/dri/card0
+with the forced ARCAN_VIDEO_DEVICE_BUFFER=streams overrides.
