@@ -4,57 +4,45 @@ today and may be used as templates for others:
 
 | distribution | package-names | source link |
 | ------------ | ------------- | ----------- |
-| [voidlinux](https://www.voidlinux.eu) | arcan, xarcan, arcan-wayland, aclip, aloadimage, durden | [pull-req](https://github.com/voidlinux/void-packages/pull/11095) |
+| [voidlinux](https://www.voidlinux.eu) | arcan, xarcan, arcan-wayland, aclip, aloadimage, durden | [pkg](https://github.com/void-linux/void-packages/tree/master/srcpkgs/arcan) |
 
 ## About
-Be warned that Arcan is difficult to package and integrate into a distribution
-although not as painful as Xorg, but we are talking about working with many
+Be warned that Arcan is difficult to package and integrate into a distribution.
+It might not be as painful as Xorg, but we are talking about working with many
 decades of system integration legacy that is in partial conflict with everything
-from virtual terminals, Xorg and session managers (blergh), and there's a lot of
-ways to configure things in order to account for many interests. Depending on which
-scripts you run it with, you can use it as graphical boot UI, virtual-terminal
-replacement, installation UI, full desktop, display-manager, embedded system HMI
-and so on.
+from virtual terminals to session managers and Xorg itself, and there's a lot of
+ways to configure things in order to account for the wide variety of use cases.
+
+Depending on which scripts you run it with, you can use it as graphical boot UI,
+virtual-terminal replacement, installation UI, full desktop, display-manager,
+embedded system HMI and so on.
 
 A goal is to to be configurable to the point that distributions _should_ be
 able to pick a fitting combination for their user-space management model,
 but steer away from setting direct policies towards as to how that is to be done.
+
 Therefore, very few assumptions are made in regards to available file-systems
-and hotplug- management and will remain adamant towards suggestions of "integrating" parasitic
-dependencies such as DBus, Udev, Systemd or other projects that would tie the
+and hotplug- management and will remain adamant towards suggestions of "integrating"
+parasitic dependencies such as DBus, Udev, Systemd or other projects that would tie the
 codebase to depend on service/event management, /dev, /proc or /sys layout as
 it is a goal to be able to get accelerated low-mid level graphics working statically,
-even in a read-only environment with a minimal init. Patched builds that ignore this
-should at least have the decency to clearly mark that in the DISTR_TAG cmake compile time
-option so that bug reports can be treated accordingly as the tag will be appended to
-version outputs and to lua scripting error report snapshots.
+even in a read-only environment with a minimal init.
 
-The biggest complication come from the video/audio/input platform and from the
-special "lwa" build. System graphics on this level are quite hard to work with and to
-debug. Therefore, the choice has been to statically link/tie these layers together
-and tag the build accordingly. The choice in platform affect a lot of low level tuning
-and is internally incompatible. The SHMIF (IPC library) depends on the video platform
-of the display server to work around a coupling that has traditionally been hidden
-inside the GL drivers. When Issue #114 is closed, this will likely be easier to
-deal with.
+Patched builds that ignore this should at least have the decency to clearly mark
+that in the DISTR_TAG cmake compile time option so that bug reports can be treated
+accordingly as the tag will be appended to version outputs and to lua scripting
+error report snapshots.
 
-The primary development platform is egl-dri, while the sdl one is mostly provided
-for testing/trying things out without being forced to run on a dedicated low-level
-graphics setup.
+The normal recommendation is to use the build preset "everything" (-DBUILD_PRESET)
+and, if your distribution prefer split packages, and give the arcan\_sdl binary its
+own package that depends on the main one.
 
-The audio platform is a bit special in its dependence on openal for the main build,
-and a patched version of openal for the LWA build. This is a sub-optimal solution
-that will be changed, but it will take some time. That is why the build system looks
-for external/git/openal, external/git/freetype, external/git/luajit and the
-external/git/clone.sh script populates external gits for this purpose.
+Note how the lwa platform is built and the in-source treatment of OpenAL via the
+external/git/clone.sh. This is a temporary measure (solved around ~0.7) to deal with
+the many peculiars of nested "arcan as display server running other arcan scripts
+as normal applications".
 
 ### Suggestions
-
-* Possibly have two different package options that are mutually exclusive
-based on platform, like arcan-sdl or arcan-dri. Alternatively provide both
-binaries and have a 'startx' like script that probes and choses the one to
-use. There is a problem with the libarcan\_shmif\_extvlibrary in that case,
-since it depends on the corresponding video platform of the arcan build.
  
 * Provide some kind of launcher script to set up mapping to local rules and
 policies by setting environment variables, selecting main binary and
@@ -69,7 +57,9 @@ binaries and tools:
 
 | binary             |    role      | required  | notes                                                  |
 | ------------------ | ------------ | --------- | ------------------------------------------------------ |
-| arcan              | main         | yes       | (see video- platform suggestion)                       |
+| arcan              | main         | yes       |                                                        |
+| arcan\_lwa         | nested run   | yes       |                                                        |
+[ arcan\_sdl         | (Xorg, Wl)   | no        |                                                        |
 | arcan\_db          | cfg- tool    | yes       |                                                        |
 | arcan\_frameserver | chainloader  | yes       | cleans environment, sets up sandboxing etc.            |
 | afsrv\_terminal    | CLI-shell    | no (rec.) | provides a command-line shell and terminal emulator    |
@@ -79,24 +69,24 @@ binaries and tools:
 | afsrv\_remoting    | remote-cl    | no (rec.) | provides VNC client support                            |
 | afsrv\_avfeed      | media-integ. | no (ign.) | only for special projects, ignore                      |
 | afsrv\_game        | game         | no (rec.) | provides support for running libretro- cores (gaming)  |
-| arcan\_lwa         | nested run   | no (rec.) | see arcan\_lwa section                                 |
 | libarcan_shmif     | main-dev-lib | no (rec.) | required for building/running support tools right now  |
 | libarcan_shmif_ext | 3d-dev-lib   | no (rec.) | accel-graphics support, tied to arcan video platform   |
-| libarcan_tui       | text-dev-lib | no        | text- UIs, combined with ltui                          |
-| libahijack_sdl12   | preload-lib  | no (adv.) | req: sdl1.2-dev, arcan build with -DDISABLE_HIJACK=OFF |
+| libarcan_shmif_srv | main-dev-lib | no (rec.) | free-standing server library, used for net-proxy       |
+| libarcan_tui       | text-dev-lib | no (rec.) | text- UIs, combined with ltui                          |
 | aclip              | tool         | no        | req: arcan_shmif, separate build: src/tools/aclip      |
 | aloadimage         | tool         | no        | req: arcan_shmif, separate build: src/tools/aloadimage |
 | arcan-wayland      | tool         | no        | separate build: src/tools/waybridge                    |
-| ltui               | tool         | no        | lua runner for libarcan_tui, build: src/tools/ltui     |
+| arcan-net          | tool         | no        | separate build: src/tools/netproxy                     |
 | xarcan             | tool         | no        | separate git (github.com/letoram/xarcan.git)           |
+| ltui               | tool         | ign (adv.)| lua runner for libarcan_tui, build: src/tools/ltui     |
+| libahijack_sdl12   | preload-lib  | ign (adv.)| req: sdl1.2-dev, arcan build with -DDISABLE_HIJACK=OFF |
 | vrbridge           | tool         | ign (adv.)| separate build: src/tools/vrbridge                     |    
 
 adv = advanced, rec = recommended, req = requires, ign = ignore
 
-The SDL2 and Qemu backends have also been ignored here. Then there is the choice of providing the manpages
-for the scripting API or not. They are by default not installed as they pollute the manpage namespace
-rather heavily. They can either be provided in their normal .lua form (doc/\*.lua) or as generated
-manpages via:
+Then there is the choice of providing the manpages for the scripting API or not. They are by default not
+installed as they pollute the manpage namespace rather heavily. They can either be provided in their
+normal .lua form (doc/\*.lua) or as generated manpages via:
 
     cd doc; ruby docgen.rb mangen
 
