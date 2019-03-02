@@ -74,7 +74,8 @@ shmif-server to nest/embed graphical subtasks.
 ### Decode ![](http://progressed.io/bar/25)
 Libvlc is overly complex/modular distribution wise, and the frameserver
 severely lacks of AV quality work and advanced feature mapping
-(overlay subsegments for subtitles etc).
+(overlay subsegments for subtitles etc). All image parsing, 3d models,
+font parsing etc. should move into decode.
 
 ### Encode ![](http://progressed.io/bar/70)
 Add support for more advanced encodes, e.g. text to speech and speech
@@ -83,22 +84,24 @@ on all of ffmpeg to work but rather whatever the best/least-patent-plagued
 A/V/Mux combination is out there currently.
 
 ### Remoting ![](http://progressed.io/bar/70)
-QA and more advanced VNC features, primarily internationalization, QEMU raw
-keyboard extension and clipboard features. Alternative/more rich implementation
-that supports RDP and SPICE.
+QA and more advanced VNC features, integration with the A12 state machine,
+primarily internationalization, QEMU raw keyboard extension and clipboard
+features. Alternative/more rich implementation that supports RDP and SPICE.
 
 ### Gaming ![](http://progressed.io/bar/90)
 Mostly QA and synchronization with changes in libretro.
 
 ### Net ![](http://progressed.io/bar/10)
-Primitive implementation still - but should really be evicted and replaced
-with only local service discovery and mediation to other tasks (e.g. chaining
-to remoting, shmif-proxy and other tools).
+Primitive implementation still - will be swapped out and replaced with the a12
+state machine from the netproxy tool, along with a local message queue discovery
+system like zeroMQ.
 
 ### Terminal ![](http://progressed.io/bar/80)
 Quality work in terms of bugs with legacy edge cases and support for more
-common/uncommon escape sequences. A special 'LASH' mode that switches to a
-model that replaces the normal CLI shell with TUI integration is also left.
+common/uncommon escape sequences. Possibly also a simpler (st-) derived state
+machine backend would help as the current one is a bit too complex. A special
+'LASH' mode that switches to a model that replaces the normal CLI shell with
+TUI integration is also left.
 
 ### Sandboxing ![](http://progressed.io/bar/5)
 Multiple experiments exist out-of-source, with the aloadimage tool acting as a
@@ -107,7 +110,8 @@ testing ground. No actual progress until 0.6/0.8.
 ## Interposition Libraries ![](http://progressed.io/bar/30)
 The present ones are still more experiment than serious feature, SDL-1.2
 one is reasonably complete though need more testing / exposure. a libpulse
-target is high up on the list.
+target is high up on the list, though will likely be added as a 'full' driver
+for pa via the waybridge instead.
 
 ## OS Specific Ports/Platforms![](http://progressed.io/bar/78)
 There are more ports and platforms for even more toxic ecosystems such as
@@ -152,9 +156,10 @@ not currently worth the effort.
 
 ### Graphics ![](http://progressed.io/bar/70)
 The major missing component for current graphics techniques as used with the
-AGP platform is the support of a software based renderer and a Vulkan based
-one. The GLES platform is slated for deprecation as the open source drivers
-for Raspberry Pi etc. improve.
+AGP platform is the support of a software based renderer and a quality OpenGL
+4.x path that uses the more advanced synchronization, compute and transfer paths.
+The GLES platform is slated for deprecation as the open source driver for
+Raspberry Pi etc. improve.
 
 ## Support Systems
 
@@ -208,7 +213,7 @@ Basic idea, playlist, controls, sandboxing and so-on in place. What's missing
 is advanced color space controls, optional accelerated buffer transfers and
 native support for future HDR formats.
 
-### Arcannet ![](http://pogressed.io/bar/30)
-Event and video transports in place and can be used piped/tunneled through ssh.
-Better compression, audio, binary chunks, subsegments and interleaving
-optimizations needed.
+### Arcan-net ![](http://pogressed.io/bar/40)
+Event and video transports in place, basic compression as well. Basic crypto
+missing as well as subsegment negotiation. Better queueing, transport and
+adaptive compression needed.
