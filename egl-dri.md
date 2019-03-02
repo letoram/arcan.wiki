@@ -126,6 +126,14 @@ device\_buffer config key to streams as there is currently no working auto-probi
 
     modprobe -r nvidia-drm ; modprobe nvidia-drm modeset=1
 
+You will also need to force a specific device and buffer path at the moment.
+Set the command-line environment:
+
+    ARCAN_VIDEO_DEVICE=/dev/dri/card0 ARCAN_VIDEO_DEVICE_BUFFER=streams
+
+before invoking arcan so that it does not try to probe the GBM path, as that might 'work'
+but incredibly slowly due to the presence of gbm/mesa/nouveau.
+
 If no screen appears or the framerate is extremely low, chances are that there is a conflict
 between the linux provided framebuffer (efifb, vesafb) and that you need to both disable those
 in your kernel command-line and set your bios to legacy mode (i.e. no uefi framebuffer). It
@@ -135,7 +143,3 @@ OS, and OS might spin a compatibility framebuffer that fights the drivers.
 Accelerated clients won't get to use handle/buffer passing either at the moment, we're
 still missing code in shmif/egl-dri to register as a "EGL External Platform interface"
 provider (seems like a decent workaround to the EGL spec though).
-
-The autodetect probing is likely to fail, and chances are you will get no display or simply a
-display where everything runs at a frame per second or so. Try the ARCAN_VIDEO_DEVICE=/dev/dri/card0
-with the forced ARCAN_VIDEO_DEVICE_BUFFER=streams overrides.
