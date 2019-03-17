@@ -16,6 +16,7 @@
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
  * Color selection extended with attribute for UI element (status-menu bar)
  * Multiple fixes to customised exposed bindings
+ * Buffer-window widget added, acts as a reference text/hex-editor
 
 ## Packaging / Build
  * egl-dri / sdl platform builds can now coexist on the same machine
