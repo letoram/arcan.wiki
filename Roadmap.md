@@ -1,29 +1,48 @@
 This page tracks the planning for new development, targets
 for each development branch and completion criteria.
 
-## 0.5.x
-This is the currently active branch, and likely the heaviest in terms
-of effort required. It focuses mainly on improving advanced
-lower level graphics and basic compatibility for accepting Xorg/wayland
-clients. The graphics advancements includes Multi-GPU load balancing,
-GPU hotplug, Vulkan and newer DRM features like atomic modeset, fencing
-and headless operation.
+## 0.6
+This series of releases will have a focus on networking and remoting support.
+A big part of this is consolidated into the 'a12' protocol and the related
+arcan-net tool. The big items for this series of releases are:
 
-## 0.6.x
-This series of releases will cover improvements to LWA (the mode of
-operation where Arcan is its own app framework) and to networking. The
-TUI API will be completed, proxying tools for remote connecting clients
-and secure local (LAN) discovery/messaging/state-migration will be covered.
+* Networking
+  - Rewrite networking frameserver to use A12 state machine and ZMQ
+  - AGP backend that can output using A12
+  - A12 added to encode frameserver as well
+  - Packing formats for:
+    - LWA
+    - TUI
+    - VOBJ/VR
 
-## 0.7.x
-This series of releases should tie up some lose ends, like a software-only
-rendering backend and advanced compatibility. The missing
-"visualization-not-AAA games" 3D engine features should be completed, like
-smarter culling/complex scene graph/animation subsystems. More importantly,
-the audio subsystem should also be cleaned up to support simpler platforms
-(OpenAL was picked for portability and for HRTs, not for efficiency/simplicity).
-Lastly, remaining i8n issues - particularly advanced text rendering should
-be improved.
+* Finalizing TUI API
+  - Embedded / decode
+  - SWIG bindings
+  - Support Widgets (listview, bufferview, readline)
+  - CLI shell
+
+* Graphics
+  - Remove CTM support, add model loading into decode frameserver
+  - Finish Multi-Card GPU
+  - Finish HDR support
+  - Server-side TUI rendering
+
+* Lua
+  - Asynch- compute jobs
+
+## 0.7
+This series of releases is about the lose ends in the audio and 3d support
+and is the last stage of raw feature expansion.
+ 
+* Audio
+  - Split audio up to use the same platform structure as video
+  - Add plugging for simplified backends
+  - Migrate to f16 as native sample format
+  - Expose better device controls and routing rules to Lua layer
+
+* 3D
+  - Event- driven collision detection and response
+  - VR client compositing
 
 ## 0.8.x
 With 0.7 marking the end of feature expansion, it is time for quality and
@@ -36,11 +55,11 @@ benchmarking.
 At this stage we're both feature complete and fast. Last is to bring out the
 heavyweight security. All parsers (except the Lua interface and DB) should be
 removed from the main engine, outsourced to external providers. All contact
-surfaces should be fuzzable, with continous fuzzing integrated into the automated
+surfaces should be fuzzable, with continuous fuzzing integrated into the automated
 testing. Tools for analyzing crash dumps, snapshots and live monitoring should
 be completed.
 
 ## 1.0.0
 This marks the freeze of both internal engine interfaces and SHMIF. All contact
-points should be documented, reviewed and libified. The Lua VM should become an
-optional build. Absinthe and Cigars to celebrate.
+points should be documented, reviewed and lib:ified. The Lua VM should become an
+optional build and the last bits of GPL scrapped. Absinthe and Cigars to celebrate.
