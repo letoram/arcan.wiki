@@ -16,7 +16,10 @@
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
  * Color selection extended with attribute for UI element (status-menu bar)
  * Multiple fixes to customised exposed bindings
- * Buffer-window widget added, acts as a reference text/hex-editor
+ * Bufferwnd component added, acts as a reference text/hex-editor
+ * Listwnd component added, act as a basic menu/popup/...
+ * Removed the 'screens-' abstraction, turned out to not be useful enough
+ * getxy(), scrolling, keyinput propagation bugs fixed
 
 ## Packaging / Build
  * egl-dri / sdl platform builds can now coexist on the same machine
@@ -30,9 +33,11 @@
    when deciding what to synch to which display
 
 ## Platform
- * egl-dri change crtc allocation / management to reflect breakage from ~4.15
- * sdl2, fixed GL crashes when on linux/mesa drivers
- * headless platform, provides encode-frameserver virtual display "output"
+ * egl-dri: change crtc allocation / management
+ * egl-dri: improvements to dirty- region tracking and direct scanout
+ * sdl2: fixed GL crashes when on linux/mesa drivers
+ * lwa/agp: better response during resizes
+ * headless platform: provide encode-frameserver virtual display "output"
 
 ## Wayland
  * arcan-wayland now has basic support for Xwayland, with per X client isolation
