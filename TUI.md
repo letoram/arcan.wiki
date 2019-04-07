@@ -17,20 +17,12 @@ The idea and status thus far is covered in two blog posts:
 The core argument is that the UI frameworks are much too complex, expensive
 and complicated to use, while the curses- like text user interfaces lack system
 integration for things like popups, window decorations, interactive IPC
-(clipboard, drag and drop, ...), error-prone and inefficient due to the weak
-separation of contents and metadata, legacy ridden due to the reliance on
-terminal protocols, with poor internationalisation.
-
-Internationalisation
-====
-One of the more difficult parts of maintaining a monospaced 'cell' view of textual
-user interfaces is modern text rendering in an international context. If it is not
-handled, a large part of the world is excluded and we all suffer for it. If it is
-handled, a very noticeable processing overhead is added.
-
-The compromise that is used in TUI thus far is to default to a simple 'latin like
-script languages' where you have one character, a custom ID and a shaping break
-attribute per cell - along with per row reshaping hooks on rendering.
+(clipboard, drag and drop, ...), and are error-prone and inefficient due to the
+weak separation of contents and metadata. The terminal legacy blocks them from
+having an input model which match the rest of the system, colors lacks semantics
+and certain keypresses are nothing more than clever guesswork. Race conditions
+glitches are everywhere, blocking latency improvements, and attaching other media
+providers to the cell layout, are, at best, unscalable hacks.
 
 Use
 ===
@@ -40,25 +32,36 @@ that is the one in shmif/arcan itself. There are bindings for the Lua language a
 part of the shmif/ sources in the main arcan repository - and a tool for testing
 them out in src/tools/ltui.
 
+Widgets
+=======
+
+Basic widgets have started to appear; currently a generic text/hex viewer and
+a list-like component. These can be found in src/shmif/arcan_tui_listwnd.h and
+arcan_tui_bufferwnd.h respectively.
+
 Development
 ===========
 
 There are a few key applications that drive the development forward and to help
 finding rough edges in the API itself. The biggest, and most useful one, at the
-moment is the built-in terminal emulator (framserver/default/terminal).
+moment is the built-in terminal emulator. See the source-code in:
 
-Current ones in development are the "hidden" debughooks interface inside shmif,
-(non-public as of yet) a ltui- based UI driver for neovim, a lldb UI and a
-CLI shell ("LASH"). The translators in Senseye are also slowly being migrated to
-use it.
+    src/frameservers/terminal/default/arcterm.c
 
-When those key projects are mature enough, the last two pieces - a packing format
-that is suitable for remote rendering (so that rendering can be pushed out of the
-client process and into the display server one) will be finalised, along with a
-standalone build of the Arcan terminal itself - to be used as a linux console
-replacement (think kmscon) or as a normal "terminal" inside Xorg/OSX/...
+While not a particularly complex application, it shows how to get the basic loop
+and event handlers going.
 
 With documentation still pending, so far, please refer to `shmif/arcan_tui.h`
 for the C library header, `src/tools/ltui` for playing around with the Lua
-bindings (with documentation in doc/lua-tui-md), and `tests/frameserver/tui_test`
-for a C based skeleton for the API itself.
+bindings (with documentation in doc/lua-tui.md).
+
+When all components have matured sufficiently, TUI and the related projects will
+move out of the main Arcan source repository into one of its own.
+
+Big items currently missing are:
+
+1. Handover / embed launch for invoking afsrv_decode
+2. "readline" like widget missing
+3. Lua bindings incomplete still
+4. Renderer backend refactor to allow server-side text rendering
+5. Helper- code for localisation
