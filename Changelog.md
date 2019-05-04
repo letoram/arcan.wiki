@@ -44,6 +44,7 @@
    when deciding what to synch to which display
  * target flag option for blocking adopt / handover
  * loadstring() is now permitted on debuglevels > 0
+ * appl_arguments() function added, lets script re-retrieve initial argv
 
 ## Platform
  * egl-dri: change crtc allocation / management
