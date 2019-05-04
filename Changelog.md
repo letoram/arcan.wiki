@@ -1,23 +1,33 @@
-## 0.5.6
+## 0.6.0
 ## Engine
  * Position fix to anchor_image/center_image when using CR anchor
  * Automatically switch/re-exec to _sdl / _lwa depending on env (in X, WL, ...)
  * Consolidated synchronization strategies from platform into 'conductor'
  * Conductor gets strategies for latency/powersave (immediate, processing, powersave, adaptive, tight)
- * Event-layer now supports external input drivers (arcan_db add_appl_kv arcan ext_io /path/to/driver)
+ * Multiple hookscripts can now be chained together regardless of appl
+ * New hookscript: external_input, allow external input drivers
+ * New hookscript: shutdown, add automatic timer driven shutdown
+ * OpenCTM support/parsing removed from 3d core
+ * Rendertarget proxies, let platform layers to intercept FBO drawing
+ * render_text no longer preserves style across invocation
+ * vrbridge: fallback to bin/arcan_vr if ext_vr database entry could not be found
+
+## Networking
+ * tools/netproxy reworked, per-connection network translation working for audio/video/input, see README.md
 
 ## Shmif
  * segment request extended with split-dir and position-dir hints
  * input events extended with eyetracker inputs
  * keyinput/cursor input dropped (only used by encode-vnc)
  * cleaned up some of the error/status logging
+ * HANDOVER allocation / exec should now work properly, so one connection can be used to negotiate another
 
 ## Tui
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
  * Color selection extended with attribute for UI element (status-menu bar)
  * Multiple fixes to customised exposed bindings
  * Bufferwnd component added, acts as a reference text/hex-editor
- * Listwnd component added, act as a basic menu/popup/...
+ * Listwnd component added, act as a basic menu/popup/option list
  * Removed the 'screens-' abstraction, turned out to not be useful enough
  * getxy(), scrolling, keyinput propagation bugs fixed
 
@@ -27,10 +37,13 @@
  * egl-dri HYBRID_SDL, HYBRID_HEADLESS options added
  * egl+dri nvidia/EGLstreams initialisation/scanout changes for > 385
  * the simple 'console' window manager is now included in the default install
+ * hook scripts are moved from builtin/scripts/hook to builtin/hooks
 
 ## Lua
  * Added focus_target to specify a frameserver that gets latency/synch priority
    when deciding what to synch to which display
+ * target flag option for blocking adopt / handover
+ * loadstring() is now permitted on debuglevels > 0
 
 ## Platform
  * egl-dri: change crtc allocation / management
@@ -41,6 +54,13 @@
 
 ## Wayland
  * arcan-wayland now has basic support for Xwayland, with per X client isolation
+
+## Vrbridge
+ * added in-source build of OpenHMD
+
+## Misc. Tools
+ * new tool, arcan-trayicon - generic wrapper for registering clients as tray icons
+ * external input driver for eye trackers
 
 ## 0.5.5
 ## Engine
