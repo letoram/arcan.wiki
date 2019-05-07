@@ -10,6 +10,8 @@ Principal Articles:
 * [Crash Resilient Wayland Compositing](https://arcan-fe.com/2017/12/24/crash-resilient-wayland-compositing/)
 * [Arcan versus Xorg - Approaching Feature Parity](https://arcan-fe.com/2018/10/17/arcan-versus-xorg-approaching-feature-parity/)
 * [Writing a KMScon/Console like WM using Arcan](https://arcan-fe.com/2018/10/31/walkthrough-writing-a-kmscon-console-like-window-manager-using-arcan/)
+* [Writing a low-level Arcan client](https://arcan-fe.com/2019/03/03/writing-a-low-level-arcan-client/)
+* [Another low level Arcan client: A tray icon handler](https://arcan-fe.com/2019/05/07/another-low-level-arcan-client-a-tray-icon-handler/)
 
 Generic Information:
 * [Roadmap](wiki/roadmap)
