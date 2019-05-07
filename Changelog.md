@@ -7,6 +7,7 @@
  * Multiple hookscripts can now be chained together regardless of appl
  * New hookscript: external_input, allow external input drivers
  * New hookscript: shutdown, add automatic timer driven shutdown
+ * New hookscript: timed/periodic dumps, snapshot the engine scene graph for easier debugging
  * OpenCTM support/parsing removed from 3d core
  * Rendertarget proxies, let platform layers to intercept FBO drawing
  * render_text no longer preserves style across invocation
