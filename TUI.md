@@ -28,9 +28,9 @@ Use
 ===
 
 There is currently only a single implementation and renderer for the TUI api, and
-that is the one in shmif/arcan itself. There are bindings for the Lua language as
-part of the shmif/ sources in the main arcan repository - and a tool for testing
-them out in src/tools/ltui.
+that is the one in shmif/arcan itself. Language bindings for the API itself will
+be kept / tracked in a separate repository,
+[tui-bindings](https://github.com/letoram/tui-bindings).
 
 Widgets
 =======
