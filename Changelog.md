@@ -9,7 +9,7 @@
  * New hookscript: shutdown, add automatic timer driven shutdown
  * New hookscript: timed/periodic dumps, snapshot the engine scene graph for easier debugging
  * OpenCTM support/parsing removed from 3d core
- * Rendertarget proxies, let platform layers to intercept FBO drawing
+ * Rendertarget proxies, let platform layers intercept FBO drawing
  * render_text no longer preserves style across invocation
  * vrbridge: fallback to bin/arcan_vr if ext_vr database entry could not be found
 
@@ -27,10 +27,11 @@
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
  * Color selection extended with attribute for UI element (status-menu bar)
  * Multiple fixes to customised exposed bindings
- * Bufferwnd component added, acts as a reference text/hex-editor
+ * Bufferwnd component added, acts as a quick-embed text/hex-editor
  * Listwnd component added, act as a basic menu/popup/option list
  * Removed the 'screens-' abstraction, turned out to not be useful enough
  * getxy(), scrolling, keyinput propagation bugs fixed
+ * Bindings moved to separate repository, github.com/letoram/tui-bindings
 
 ## Packaging / Build
  * egl-dri / sdl platform builds can now coexist on the same machine
@@ -39,6 +40,7 @@
  * egl+dri nvidia/EGLstreams initialisation/scanout changes for > 385
  * the simple 'console' window manager is now included in the default install
  * hook scripts are moved from builtin/scripts/hook to builtin/hooks
+ * basic work- docker images in github.com/letoram/arcan-docker
 
 ## Lua
  * Added focus_target to specify a frameserver that gets latency/synch priority
