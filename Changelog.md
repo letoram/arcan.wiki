@@ -14,7 +14,7 @@
  * vrbridge: fallback to bin/arcan_vr if ext_vr database entry could not be found
 
 ## Networking
- * tools/netproxy reworked, per-connection network translation working for audio/video/input, see README.md
+ * a12 protocol implementation added, proxy-tool and connection manager arcan-net added
 
 ## Shmif
  * segment request extended with split-dir and position-dir hints
@@ -22,6 +22,9 @@
  * keyinput/cursor input dropped (only used by encode-vnc)
  * cleaned up some of the error/status logging
  * HANDOVER allocation / exec should now work properly, so one connection can be used to negotiate another
+ * fixes to live-lock race condition in some crash recovery scenarios
+ * a12:// handling for CONNPATH added
+ * support for default implementation handlers for certain segment types (DEBUG)
 
 ## Tui
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
@@ -32,6 +35,7 @@
  * Removed the 'screens-' abstraction, turned out to not be useful enough
  * getxy(), scrolling, keyinput propagation bugs fixed
  * Bindings moved to separate repository, github.com/letoram/tui-bindings
+ * Renders to 'RPACK' format for offloading text rendering to server side
 
 ## Packaging / Build
  * egl-dri / sdl platform builds can now coexist on the same machine
@@ -41,6 +45,7 @@
  * the simple 'console' window manager is now included in the default install
  * hook scripts are moved from builtin/scripts/hook to builtin/hooks
  * basic work- docker images in github.com/letoram/arcan-docker
+ * arcan-net and libarcan-a12 built by default
 
 ## Lua
  * Added focus_target to specify a frameserver that gets latency/synch priority
@@ -48,6 +53,7 @@
  * target flag option for blocking adopt / handover
  * loadstring() is now permitted on debuglevels > 0
  * appl_arguments() function added, lets script re-retrieve initial argv
+ * added rendertarget_bind function to reassign rendertarget to output segment
 
 ## Platform
  * egl-dri: change crtc allocation / management
@@ -64,7 +70,9 @@
 
 ## Misc. Tools
  * new tool, arcan-trayicon - generic wrapper for registering clients as tray icons
- * external input driver for eye trackers
+ * new tool, adbginject - for force- opening a DEBUG segment inside a process 
+ * external input driver for eye trackers (github.com/letoram/arcan-devices)
+ * external input driver for stream decks (github.com/letoram/arcan-devices)
 
 ## 0.5.5
 ## Engine
