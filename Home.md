@@ -5,13 +5,17 @@ Dissemination:
 * [Scripting Slides](https://speakerdeck.com/letoram/arcan-developer-intro)
 
 Principal Articles:
-* [AWK for Multimedia](https://arcan-fe.com/2017/10/05/awk-for-realtime-multimedia/)
+(Engine Properties / Uses)
 * [One Night in Rio: Vacation Photos from Plan9](https://arcan-fe.com/2017/04/17/one-night-in-rio-vacation-photos-from-plan9/)
+* [AWK for Multimedia](https://arcan-fe.com/2017/10/05/awk-for-realtime-multimedia/)
 * [Crash Resilient Wayland Compositing](https://arcan-fe.com/2017/12/24/crash-resilient-wayland-compositing/)
 * [Arcan versus Xorg - Approaching Feature Parity](https://arcan-fe.com/2018/10/17/arcan-versus-xorg-approaching-feature-parity/)
+
+(APIs / development)
 * [Writing a KMScon/Console like WM using Arcan](https://arcan-fe.com/2018/10/31/walkthrough-writing-a-kmscon-console-like-window-manager-using-arcan/)
 * [Writing a low-level Arcan client](https://arcan-fe.com/2019/03/03/writing-a-low-level-arcan-client/)
 * [Another low level Arcan client: A tray icon handler](https://arcan-fe.com/2019/05/07/another-low-level-arcan-client-a-tray-icon-handler/)
+* [Interfacing with a Stream Deck Device](https://arcan-fe.com/2019/10/30/interfacing-with-a-stream-deck-device/)
 
 Generic Information:
 * [Roadmap](wiki/roadmap)
