@@ -12,6 +12,7 @@
  * Rendertarget proxies, let platform layers intercept FBO drawing
  * render_text no longer preserves style across invocation
  * vrbridge: fallback to bin/arcan_vr if ext_vr database entry could not be found
+ * db-tool: incorrect constraints fixed on sql-ddl
 
 ## Networking
  * a12 protocol implementation added, proxy-tool and connection manager arcan-net added
@@ -22,9 +23,18 @@
  * keyinput/cursor input dropped (only used by encode-vnc)
  * cleaned up some of the error/status logging
  * HANDOVER allocation / exec should now work properly, so one connection can be used to negotiate another
- * fixes to live-lock race condition in some crash recovery scenarios
+ * fixes to live-lock race condition in some crash recovery scenarios.
  * a12:// handling for CONNPATH added
  * support for default implementation handlers for certain segment types (DEBUG)
+ * crash recovery speeds more aggressive on linux with inotify support on connpoint
+ * default debug-interface added, safe gdb/lldb attach bootstrap
+ * handover token provided for handover- embedding with child-parent or parent-child control
+ * arcan_shmif_bgcopy helper function aded for threaded bchunk etc. response
+ * contents hints now cover both min/max constraints as well as h/v scrolling metadata
+ * when TPACK buffer format is used, size calculation is based on packed size
+ * _VOBJ apad storage type support for providing 2D/3D vector data
+ * default event-queue sizes bumped to 127/127)
+ * dequeue overwrites event store on use (0xff)
 
 ## Tui
  * COPY_WINDOW feature extended with annotation tools, editing and highlighting
@@ -35,7 +45,16 @@
  * Removed the 'screens-' abstraction, turned out to not be useful enough
  * getxy(), scrolling, keyinput propagation bugs fixed
  * Bindings moved to separate repository, github.com/letoram/tui-bindings
- * Renders to 'RPACK' format for offloading text rendering to server side
+ * Renders to 'RPACK' format for offloading text rendering to server side if TUI_RPACK env. is set.
+ * ALTERNATE screen mode now default, pending removal of line mode (re-add as linewnd widget)
+ * mouse behaviour preference moved to context flag
+
+## Frameservers
+ * Terminal: Loosened default restriction on exec control after spawn
+ * Decode: Video shutdown on some libvlc builds fixed
+ * Decode: Refactored to support more format cores
+ * Encode: Added support for A12 output, VNC input translation fixes
+ * Remoting: Added support for connecting to A12 servers
 
 ## Packaging / Build
  * egl-dri / sdl platform builds can now coexist on the same machine
@@ -46,6 +65,7 @@
  * hook scripts are moved from builtin/scripts/hook to builtin/hooks
  * basic work- docker images in github.com/letoram/arcan-docker
  * arcan-net and libarcan-a12 built by default
+ * small -DCLIENT_LIBRARY_BUILD added, which provides only shmif+tui+a12/net code
 
 ## Lua
  * Added focus_target to specify a frameserver that gets latency/synch priority
@@ -54,6 +74,7 @@
  * loadstring() is now permitted on debuglevels > 0
  * appl_arguments() function added, lets script re-retrieve initial argv
  * added rendertarget_bind function to reassign rendertarget to output segment
+ * stepframe_target can now provide dirty region information
 
 ## Platform
  * egl-dri: change crtc allocation / management
@@ -64,6 +85,8 @@
 
 ## Wayland
  * arcan-wayland now has basic support for Xwayland, with per X client isolation
+ * tracing groups can now be set through text-name (e.g. -trace xwl,alloc,seat)
+ * wiring for zwp_dma_buf and zwp_confined_pointer
 
 ## Vrbridge
  * added in-source build of OpenHMD
@@ -161,6 +184,7 @@
 * add controls for manual disable fsrv archetypes
 * dropped a number of < 3.0 cmake behaviors and bumped required version
 * egl-dri platform now defaults to adding arcan binary suid
+* 
 
 ## 0.5.4
 ### Engine
