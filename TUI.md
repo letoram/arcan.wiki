@@ -1,44 +1,105 @@
 TUI
 ====
-TUI is a developer facing API built upon the SHMIF libraries in order to provide
-a stable interface (SHMIF itself isn't intended to be used directly outside the
-Arcan project) for creating text-oriented applications while taking advantage of
-most of the features exposed by SHMIF.
+TUI is a developer facing API built on the [SHMIF](Shmif) IPC system in order
+to provide a stable interface for creating text-oriented applications such
+as command-line shells, terminal emulators, file manager, configuration tools
+and so on.
 
-Its purpose is to provide a middle ground between the common high-level UI
-frameworks (HTML5, GTK, QT, ...) and glyph-based NCurses/Turbo-Vision like
-"character-stream" APIs.
+Its purpose is to provide a middle ground between the high level UI toolkits
+and frameworks like HTML5, GTK, QT - and that of text-based ones like
+NCurses/Turbo-vision.
 
-The idea and status thus far is covered in two blog posts:
+Its goal is to completely _decouple_ command line workflows from old terminal
+protocols like VT100. This will make them faster, safer and more reliable,
+with better integration with outer window management and display systems.
+
+The idea and status thus far is covered in two blog posts (2016-2017):
 
 1. [Dreaming of a terminal-free CLI](https://arcan-fe.com/2016/12/29/chasing-the-dream-of-a-terminal-free-cli)
 2. [Dawn of a new Command Line Interface](https://arcan-fe.com/2017/07/12/the-dawn-of-a-new-command-line-interface)
 
-The core argument is that the UI frameworks are much too complex, expensive
-and complicated to use, while the curses- like text user interfaces lack system
-integration for things like popups, window decorations, interactive IPC
-(clipboard, drag and drop, ...), and are error-prone and inefficient due to the
-weak separation of contents and metadata. The terminal legacy blocks them from
-having an input model which match the rest of the system, colors lacks semantics
-and certain keypresses are nothing more than clever guesswork. Race conditions
-glitches are everywhere, blocking latency improvements, and attaching other media
-providers to the cell layout, are, at best, unscalable hacks.
+The core of the argument is that the high-level UI frameworks are:
+
+1. Massive codebases that are hard to review and extend.
+2. Exorbitant amount of system dependencies, directly through libraries for parsing and
+   rendering, and indirectly through reliance on other IPC systems, Display Server and so on.
+3. Expensive to develop for (time, effort) and, for small textual-UIs, prohibitively so.
+
+At the same time, Curses- like text user interfaces (limiting it to 10 reasons):
+
+1. Lack system integration (window resizing, popups, window borders, clipboard, ...)
+2. Cannot be composed - piping multiple curses UIs together will fail to work,
+   breaking your terminal emulator state or output garbage.
+3. Consumes STDIN/STDOUT, preventing their position in 'pipes and filters' chains and
+   making large cut/paste operations blocking.
+4. Broken internationalization - 'locales' are static due to environment variables,
+   text rendering facilities are strictly grid-bound.
+5. Missing synchronization - terminal emulators are forced to 'guess' if it is safe to
+   draw based on timing and buffer states, with subtle race condition effects to follow.
+6. Mixes contents and meta-data in the input/output chain.
+7. Limited input model - even basic mouse controls are unreliable. Escape keys gets
+   confused with escape character for parsing.
+8. Colors are unpredictable and unreliable - mapping is defined as 'red is now green'
+   from a context dependent palette (termcap+emulator).
+9. Cannot embed other types of media, only fake the appearance embedding through
+   unscalable hacks such as Sixel.
+10. Are awful to code for (ncurses in particular).
+
+Arcan-TUI combats all of these, in a legacy friendly way.
 
 Use
 ===
 
-There is currently only a single implementation and renderer for the TUI api, and
-that is the one in shmif/arcan itself. Language bindings for the API itself will
-be kept / tracked in a separate repository,
-[tui-bindings](https://github.com/letoram/tui-bindings).
+A normal Arcan installation is currently required, as well as a window manager.
+The built-in 'console' should work just fine.
+
+    arcan console
+
+Is enough to get the Arcan terminal emulator running. It is written using
+TUI. Eventually this will be extended with a non-terminal based CLI shell
+as well, pending the completion of the Lua bindings and readline widget.
+
+Language Bindings
+=================
+
+These are kept in a separate repository,
+[tui-bindings](https://github.com/letoram/tui-bindings)
 
 Widgets
 =======
 
-Basic widgets have started to appear; currently a generic text/hex viewer and
-a list-like component. These can be found in src/shmif/arcan_tui_listwnd.h and
-arcan_tui_bufferwnd.h respectively.
+To provide a shared interface for some key primitives,
+a basic set of widgets are planned and being implemented.
 
+Current:
+
+ * Buffer Window for Hex, ascii, ... view (arcan_tui_bufferwnd)
+ * List Window, presenting a list of options (arcan_tui_listwnd)
+
+Planned:
+
+ * Line Window, providing a line-oriented view, scrollback buffers etc.
+ * Readline, embedding an input control with history, completion, suggestion, ...
+
+Help Wanted
+===========
+
+Here is a short list of suggested pieces that would improve the current state,
+but are secondary to other development in the Arcan ecosystem.
+
+ * Language Bindings     - Contribute to the separate bindings repository.
+
+* Curses implementation  - decoupling dispatch/input from shmif, and provide a 
+                           'simple' curses fallback that renders with TPACK.
+
+ * NeoVIM and Kakoune UI - These two text editors have good decoupling between
+                           core logic and UI logic, making them good targets for
+                           advanced TUIs that can make good use of most of the
+                           feature set.
+
+ * Document Reader       - A viewer for simple formats like man-pages and markdown
+                           would also greatly help showcasing some of the potential.
+                           
 Development
 ===========
 
@@ -55,13 +116,5 @@ With documentation still pending, so far, please refer to `shmif/arcan_tui.h`
 for the C library header, `src/tools/ltui` for playing around with the Lua
 bindings (with documentation in doc/lua-tui.md).
 
-When all components have matured sufficiently, TUI and the related projects will
-move out of the main Arcan source repository into one of its own.
-
-Big items currently missing are:
-
-1. Handover / embed launch for invoking afsrv_decode
-2. "readline" like widget missing
-3. Lua bindings incomplete still
-4. Renderer backend refactor to allow server-side text rendering
-5. Helper- code for localisation
+When all components have matured sufficiently, TUI and the related projects
+will move out of the main Arcan source repository into one of its own.
