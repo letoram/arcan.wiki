@@ -47,39 +47,26 @@ Find keys on your keyboard are problematic, and try to answer why
 those particular keys are mistranslated. The first exercise in this
 set may help you.
 
-## 4 - Simple Cursor
-
-There are two approaches to handling a mouse cursor. One is to simply have
-an image that is moved around whenever a corresponding input event is received.
-This has the problem of forcing a lot of unnecessary redraws (wastes energy) and
-of making sure to keep the cursor image drawn last.
-
-There is also an accelerated rendering path for a cursor, but the image that is
-used has some restrictions (these are covered later when it comes to sharing
-storage between video objects).
-
-Create a cursor that can be moved around the screen using the arrow keys
-and a mouse input device.
-
-_Hint 1:_ Use _cursor_setstorage_, _resize_cursor_ and _move_cursor_.
+## 4 - Simple Cursor (deprecated)
 
 ## 5 - Mouse Gestures
 
 There is a more complex mouse support script hiding in
-resources/scripts/mouse.lua that can be used to get access to events such as
+builtin/mouse.lua that can be used to get access to events such as
 over/out/hover/click/doubleclick etc.
 
 Use this support script to implement dragging a square when holding
 the left mouse button.
 
-This is a rather complex script to use, do not spend too much time on this.
+This is a rather complex script to use, do not spend too much time on it.
+
 Other exercises are more important and the boiler-plate code in the script
 can be grabbed from some of the code examples in the source tree.
 
 _Hint 1:_ Gestures need access to a timer, connect mouse_tick in your clock_pulse.
 
-_Hint 2:_ _mouse_input(x, y, button_table)_ where button_table is an indexed table
-of boolean values representing each button state (left, middle, right, ...).
+_Hint 2:_ _mouse_iotbl_input(iotbl)_ will consume a properly formatted mouse
+input table.
 
 _Hint 3:_ _mouse_setup_native(vid)_ uses the accelerated path, _mouse_setup(vid,
 layer, depth, cached, hidden, opttbl)_ uses the manual method.
