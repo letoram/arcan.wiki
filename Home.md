@@ -18,6 +18,11 @@ Articles (APIs / development):
 * [Another low level Arcan client: A tray icon handler](https://arcan-fe.com/2019/05/07/another-low-level-arcan-client-a-tray-icon-handler/)
 * [Interfacing with a Stream Deck Device](https://arcan-fe.com/2019/10/30/interfacing-with-a-stream-deck-device/)
 
+Related Projects:
+* [Senseye - Visualisation for Reverse Engineering](https://github.com/letoram/senseeye)
+* [Durden - Be-all (almost) Desktop Environment](http://durden.arcan-fe.com)
+* [Safespaces - Virtual Reality Desktop](https://github.com/letoram/safespaces)
+
 Generic Information:
 * [Roadmap](wiki/roadmap)
 * [Ontology](wiki/Ontology)
