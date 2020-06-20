@@ -56,8 +56,9 @@ The built-in 'console' should work just fine.
     arcan console
 
 Is enough to get the Arcan terminal emulator running. It is written using
-TUI. Eventually this will be extended with a non-terminal based CLI shell
-as well, pending the completion of the Lua bindings and readline widget.
+TUI. This also has an experimental command-line shell, that can be activated
+by setting the argument to afsrv_terminal to cli (ARCAN_ARG=cli environment
+variable).
 
 Language Bindings
 =================
@@ -75,11 +76,11 @@ Current:
 
  * Buffer Window for Hex, ascii, ... view (arcan_tui_bufferwnd)
  * List Window, presenting a list of options (arcan_tui_listwnd)
+ * Readline (arcan_tui_readline)
 
 Planned:
 
  * Line Window, providing a line-oriented view, scrollback buffers etc.
- * Readline, embedding an input control with history, completion, suggestion, ...
 
 Help Wanted
 ===========
@@ -87,15 +88,18 @@ Help Wanted
 Here is a short list of suggested pieces that would improve the current state,
 but are secondary to other development in the Arcan ecosystem.
 
- * Language Bindings     - Contribute to the separate bindings repository.
+ * Language Bindings      - Contribute to the separate bindings repository.
 
-* Curses implementation  - decoupling dispatch/input from shmif, and provide a 
+ * Curses implementation  - decoupling dispatch/input from shmif, and provide a 
                            'simple' curses fallback that renders with TPACK.
+
+ * Debugger Frontend      -
 
  * NeoVIM and Kakoune UI - These two text editors have good decoupling between
                            core logic and UI logic, making them good targets for
                            advanced TUIs that can make good use of most of the
-                           feature set.
+                           feature set. An early version of NeoVIM integration
+                           can be found in [this repository](https://github.com/letoram/nvim-arcan).
 
  * Document Reader       - A viewer for simple formats like man-pages and markdown
                            would also greatly help showcasing some of the potential.
