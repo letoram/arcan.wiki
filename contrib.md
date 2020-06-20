@@ -7,10 +7,11 @@ Look us up in #arcan on Freenode IRC network.
 First, recall that one of the best ways to contribute is to use Arcan for your
 own projects and share your experiences - good and bad.
 
-_Roles:_ **QUAL** (Configuration Management, Quality Assurance, Testing,
-Documentation), **ADEV** (Arcan Lua related scripting), **HDEV** (High- Level
-Development, scripting), **LDEV** (Low- Level Development, experienced / senior
-"modern" C 9899:1999+ skillset)
+_Roles:_ 
+**QUAL** (Configuration Management, Quality Assurance, Testing, Documentation), 
+**ADEV** (Arcan Lua related scripting), 
+**HDEV** (High- Level Development, scripting), 
+**LDEV** (Low- Level Development, experienced / senior "modern" C 9899:1999+ skillset)
 
 _Not-ever needed:_ Comments (Why is this not implemented in \<insert hype
 flavor language of the day\>), Opinions (I believe feature X is important and
@@ -32,17 +33,16 @@ tool here). Code-style/comment/formatting nit-picking patches.
 | LDEV | BCOM SHMIF Backend | Extend the shmif- backends with globalImageBRCM support ||
 | LDEV | Windows port resurrection | Switch to midipix or the posix- emulation mode ||
 | LDEV | Wayland server platform   | Protocol Service Tool | [Underway, Git](https://github.com/letoram/arcan/tree/waybridge) |
-| LDEV | Dec/Enc frameserver | Complement / replace existing default or simpler alternatives needed ||
-| LDEV | Remoting frameserver | Alternate implementations for protocols (RDP, SPICE) - or designing new)||
+| LDEV | Xorg integration | Sharing, DRI3 improvements, 'Rootless' mode | [Underway, Git](https://github.com/letoram/xarcan) |
 | LDEV | QEmu backend | Missing working Virgil/Audio/State-control | [Underway, Git](https://github.com/letoram/qemu) |
+| LDEV | WINE driver | Implement a winearcan.drv, derive from wineandroid.drv? || 
 | LDEV | SDL2 backend | Clipboard / Quality work | [Underway, Git](https://github.com/letoram/SDL2 ) |
-| LDEV | More robust hijack libs | X11(+GLX), libpulse ||
 
 In addition, "drive-by" patches are usually appreciated, with the exception of
 small "fixed indentation, spellcheck comments, sanitize language" pedantry.
 
 Modifications to the Lua scripting interface is treated with extreme caution
-and expected to dual-license GPLv2/BSD. For binary extending the lua interface,
+and expected to dual-license GPLv2/BSD. For binary extending the Lua interface,
 the currently preferred approach (likely to change) is on an appl level with
 the system_load() mechanism that can take .so (.dylib) and expand into the
 VM state.
