@@ -103,7 +103,25 @@ but are secondary to other development in the Arcan ecosystem.
 
  * Document Reader       - A viewer for simple formats like man-pages and markdown
                            would also greatly help showcasing some of the potential.
-                           
+
+Text Rendering Subproject
+=========================
+
+A number of things should be done to get the best possible text rendering:
+
+1. DONE: Server side packing format (TPACK)
+2. Glyph atlas and atlas-aware renderer (GPU friendlier drawing)
+3. Caching / sharing of atlases between clients with the same font, DPI and pt (memory footprint reduction, reduced initial rampup storm)
+4. Fullscreen 'direct rendering' with cursor overlay (less redraw)
+5. Simplified substitution table format to TUI clients (can drop freetype dependency, reduce initial font transfer cost)
+6. MSDF substitutions into glyph atlas (3D / infinite zoom)
+7. Text_surface (lua level) (re-use same infrastructure for wm side drawing)
+8. Re-add shaping with kerning feedback buffer
+9. Unlock / client processing thread (faster client-server synch)
+10. Respect scrolling regions (configurable smooth scrolling)
+11. Complex internationalization (RTL lines)
+12. Mouse motion binning and offsetting (reduce event transfers further)
+
 Development
 ===========
 
@@ -116,9 +134,7 @@ moment is the built-in terminal emulator. See the source-code in:
 While not a particularly complex application, it shows how to get the basic loop
 and event handlers going.
 
-With documentation still pending, so far, please refer to `shmif/arcan_tui.h`
-for the C library header, `src/tools/ltui` for playing around with the Lua
-bindings (with documentation in doc/lua-tui.md).
-
-When all components have matured sufficiently, TUI and the related projects
-will move out of the main Arcan source repository into one of its own.
+With documentation still pending, so far, please refer to the headers in
+`shmif/arcan_tui*` for the C library headers. When all components have matured
+sufficiently, TUI and the related projects will move out of the main Arcan source
+repository into one of its own.
