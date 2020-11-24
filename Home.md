@@ -46,7 +46,6 @@ Developer Information:
 * [Possible Experiments and Side-Projects](wiki/OddQuirk)
 * [Distribution Packaging notes](wiki/packaging)
 * [Wanted Contributions](wiki/contrib)
-* [Changelog](wiki/Changelog)
 
 Documentation on internals:
 * [Namespacing](wiki/Engine-Namespace)
