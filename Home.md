@@ -9,6 +9,7 @@ Articles (Engine Properties / Uses):
 * [One Night in Rio: Vacation Photos from Plan9](https://arcan-fe.com/2017/04/17/one-night-in-rio-vacation-photos-from-plan9/)
 * [AWK for Multimedia](https://arcan-fe.com/2017/10/05/awk-for-realtime-multimedia/)
 * [Crash Resilient Wayland Compositing](https://arcan-fe.com/2017/12/24/crash-resilient-wayland-compositing/)
+* [A12 - Advancing Network Transparency on the Desktop](https://arcan-fe.com/2020/10/28/a12-advancing-network-transparency-on-the-desktop/)
 * [Arcan versus Xorg - Approaching Feature Parity](https://arcan-fe.com/2018/10/17/arcan-versus-xorg-approaching-feature-parity/)
 * [Leveraging the 'Display Server' to improve debugging](https://arcan-fe.com/2020/02/10/leveraging-the-display-server-to-improve-debugging/)
 
