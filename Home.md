@@ -11,6 +11,7 @@ Articles (Engine Properties / Uses):
 * [Crash Resilient Wayland Compositing](https://arcan-fe.com/2017/12/24/crash-resilient-wayland-compositing/)
 * [A12 - Advancing Network Transparency on the Desktop](https://arcan-fe.com/2020/10/28/a12-advancing-network-transparency-on-the-desktop/)
 * [Arcan versus Xorg - Approaching Feature Parity](https://arcan-fe.com/2018/10/17/arcan-versus-xorg-approaching-feature-parity/)
+* [Arcan versus Xorg - Feature Parity and Beyond](https://arcan-fe.com/2020/12/03/arcan-versus-xorg-feature-parity-and-beyond/)
 * [Leveraging the 'Display Server' to improve debugging](https://arcan-fe.com/2020/02/10/leveraging-the-display-server-to-improve-debugging/)
 
 Articles (APIs / development):
