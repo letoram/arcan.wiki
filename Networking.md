@@ -2,6 +2,8 @@ This page covers the networking strategy, and act as a planning document
 outlining the features and provisions for the networking support planned
 as the focus target for the near-future 0.6.x series of releases.
 
+[Feature Plan](#plan)
+
 # High-Level
 
 There are multiple layers that will receive networking support, all as an
@@ -152,7 +154,8 @@ data visualization purposes - only complex games and the likes would need more
 opaque 'compressed buffer streaming', which the other networking modes
 already cover.
 
-# Attack Plan
+# Feature Plan<a name="plan"></a>
+
 Milestone 1 - basic features
 
 - [x] Basic API (p)
