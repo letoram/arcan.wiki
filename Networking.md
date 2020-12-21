@@ -153,24 +153,79 @@ opaque 'compressed buffer streaming', which the other networking modes
 already cover.
 
 # Attack Plan
+Milestone 1 - basic features
 
-As mentioned earlier, these features above cover what will be implemented during
-the 0.6.x releases - although much of the basic infrastructure is- or will- be
-ready before then. An estimated sequence of steps is as follows:
+- [x] Basic API (p)
+- [x] Control (p)
+- [x] net (TCP) (a)
+- [x] Uncompressed Video / Video delta (p)
+- [x] Uncompressed Audio / Audio delta (p)
+- [x] Compressed Video (p)
+	-  [x] x264 (p)
+	-  [x] D-PNG (d- frames is Zlib(X ^ Y) (p)
+- [x] Raw binary descriptor transfers (p)
+- [x] Subsegments (p)
+- [x] Basic authentication / DH / Cipher (blake2+chacha8+x25519) (ap)
+- [x] One-time password for key-auth (p)
+- [x] TUI- text channel (p)
+- [x] ARCAN\_CONNPATH=a12:// handover support (ax)
+- [x] Add to encode, remoting (x)
+- [x] Complete naive-local key-store management (a)
 
-1. Split server-side frameserver implementation into arcan-shmif-server - this
-   is mostly finished and the code-base is the same as the well tested one used
-	 inside arcan itself (done, 0.5.4).
+Milestone 2 - closer to useful (0.6.x)
 
-2. Basic skeleton for testing the complex netproxy, connection setup and event
-   pack/transfer/unpack (done, 0.5.4).
+- [ ] Cache process / directory for file operations (a)
+- [ ] Interactive compression controls (a)
+- [ ] Block push-segment types (DEBUG) (a)
+- [ ] Event key-code translation (evdev, sdl, ... to native) (a)
+- [ ] Basic privsep/sandboxing (a)
+- [ ] External key-provider / negotiation (a)
+  -  [ ] FIDO2 (through libfido2) (a)
+- [ ] Preferred-hosts list migration / handover (a)
+  - [ ] Config for retry limits, sleep delays and backoff (a)
+- [ ] Output segments (p)
+- [ ] Compression Heuristics for binary transfers (entropy estimation)(p)
+- [ ] Pipe pack/unpack option (a)
+- [ ] Quad-tree for DPNG (p)
+  - [ ] Tile-map and caching (p)
+	- [ ] Evaluate if LZ4 is a better fit than DEFLATE
+- [ ] Jpeg-XL progressive mode (p)
+- [ ] Frame Cancellation / dynamic framerate on window drift (p)
+- [ ] vframe-caching on certain types (first-frame on new, ...) (p)
+- [ ] vframe-runahead / forward latency estimation (a)
+- [ ] (Scheduling), better A / V / E interleaving (a)
+- [ ] Passthrough of compressed video sources (a)
+- [ ] Traffic monitoring tools (re-use proxy code + inherit mode) (x)
+- [ ] Splicing / Local mirroring (a)
+- [ ] Rekeying / Key Deletion (Forward Secrecy) (p)
+- [ ] Add TUI- mode for -net with statistics / controls (a)
+  - [ ] Show unauthenticated public keys as QR code in window (a)
+- [ ] Fexec(self) handover on completed negotiation (p)(a)
 
-3. TUI text packing buffer format (planned, 0.5.6).
+Milestone 3 - big stretch (0.6.x)
 
-4. Input devices 'network-KVM' in netproxy+durden (planned, 0.5.6, durden 0.6)
-
-5. ALT (planned, 0.5.6)
-
-6. AGP- decoupling (planned, 0.6.0)
-
-7. Full netproxy - a/v compression, encryption, side-channel resistance (0.6.x)
+- [ ] Embed binary transfer progress into parent window (p)
+- [ ] Dynamic audio resampling (p)
+- [ ] Media- segment buffering window, controls and progress (p)
+- [ ] UDP based carrier (UDT) (a)
+- [ ] 'ALT' arcan-lwa interfacing (px)
+- [ ] 'AGP' level- packing (px)
+- [ ] Optimized version of ChaCha / BLAKE (avx, neon, ...) (p)
+  - [ ] Evaluate in-place merged encrypt+mac instead of enc then mac
+- [ ] ZSTD with dictionary on whole source (p)
+- [ ] Subprotocols (p)
+  - [ ] VR
+	- [ ] HDR
+	- [ ] 3DOBJ
+	- [ ] Open3DGC
+- [ ] Defered input oscillator safety buffer (a)
+- [ ] Per stream-type key (p)
+- [ ] Externalize A/V decoding (p)
+- [ ] Dynamic encoding parameters (p)
+- [ ] Side-channel Resistance (ax)
+- [ ] Directory/Rendezvous Server (axp)
+- [ ] Add to afsrv\_net (x)
+- [ ] Fast-forward known partial binary transfer (resume)
+- [ ] Resume- session from different IP (ap)
+- [ ] N-Key connection-unlock and monitors (a)
+- [ ] Clean-up, RFC level documentation (p)
