@@ -11,11 +11,63 @@ the other is to use environment variables, like:
     export ARCAN_VIDEO_DEVICE=/dev/dri/card1
 
 If the environment variable for a specific config key is set, it will take
-precedence over a possible database entry. Run arcan without any arguments to
-see a list of configuration keys that the current build supports.
+precedence over a possible database entry. You can run Arcan without any arguments
+to see a list of configuration keys that the current build supports.
 
-If no environment or database configuration is set, the engine will simply
-try and grab whatever gpu devices it can find.
+Some worthwhile options here are as follows:
+
+    arcan_video_device_force_compose
+
+When present, this will disable any heuristics/attempts to use direct FBO scanout.
+This might clear up graphical glitches on some display/GPU combinations.
+
+    arcan_video_device_nodpms
+
+This disables any power management controls.
+
+    arcan_video_device_wait
+
+This idle waits at startup until a GPU with a valid output is plugged in. The core
+problem this is a temporary workaround for is that the output display properties
+influence a lot of how the rest of resource allocation and rendering will behave,
+and starting without any display available at all is problematic. The 'headless'
+arcan build works from the other angle (when you only ever have a virtual output)
+and the two will eventually be married into one.
+
+    arcan_video_ignore_dirty
+
+This disables dirty update tracking and forces a recompositions/refresh on every
+possible frame. This is an expensive but useful troubleshooting tool to figure out
+if there is an engine or driver problem with dirty region propagation.
+
+## Multi-GPU configuration
+
+Supporting composition on multiple GPUs is currently in-development / experimental /
+incomplete, and the "easier" solution is simply to run an arcan instance per GPU and
+migrate windows between the two, with some latched input binding that toggles input on/off
+between the two instances. Far from ideal.
+
+The configuration for how multiple GPU devices should be handled otherwise is
+complex. For some you might need to set:
+
+    arcan_video_display_device=/path/to/drm/cardN (N = 0,1,2,...)
+    arcan_video_draw_device=/path/to/drm/cardN
+
+When the hardware requires different device entries for displaying versus rendering
+which might occur in some embedded and laptop cases.
+
+Individual GPU options are suffixed with a number for secondary, tertiary and so
+on:
+
+    arcan_video_device_buffer_2=streams
+
+For configurations where you want to toggle back and forth between two GPUs,
+you can mark one as an 'alternate':
+
+   arcan_video_device_alternate=/dev/drm/cardN
+
+This requires some support from the WM, in durden the displays/reset menus path
+will perform the necessary toggle.
 
 [Nvidia-binary](#nvidia) specific details.
 
