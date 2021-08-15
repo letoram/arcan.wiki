@@ -11,9 +11,9 @@ Synchronization is one of the primary display server tasks, but an area where mi
         [ ] Conversion to native tracy format
         [ ] Trace buffer multiplexer (with power-data)
     [ ] Input
-        [ ] out-of-queue input event processing (Lua)
-            [ ] threaded evdev/wscons backend
-        [ ] memory-mapped mouse I/O
+        [x] out-of-queue input event processing (Lua)
+        [ ] guard-process mmapped evdev/wscons backend
+        [ ] memory-mapped cursor samples
     [ ] Conductor (Scheduler)
         [x] Basic structure and platform integration
         [x] Synch-target controls/API
@@ -35,7 +35,7 @@ Synchronization is one of the primary display server tasks, but an area where mi
         [ ] tui/terminal
         [ ] Networked client
         [x] Memory mapped deadline forwarding
-        [ ] Conductor deadline calculation
+        [p] Conductor deadline calculation
     
 ## Tracing
 
