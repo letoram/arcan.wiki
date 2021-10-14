@@ -51,17 +51,30 @@ set may help you.
 
 ## 5 - Mouse Gestures
 
-There is a more complex mouse support script hiding in
-builtin/mouse.lua that can be used to get access to events such as
-over/out/hover/click/doubleclick etc.
+There is a more complex mouse support script hiding in builtin/mouse.lua that
+can be used to get access to events such as over/out/hover/click/doubleclick
+etc.
 
-Use this support script to implement dragging a square when holding
-the left mouse button.
+This is a rather complex script to use, do not spend too much time on it and
+only gaze upon its chtulian horrors if you are cat-curious. It has a lot of
+legacy.
 
-This is a rather complex script to use, do not spend too much time on it.
+Other exercises are more important and the boiler-plate code in the script can
+be grabbed from some of the code examples in the source tree. What you want to
+know is this:
 
-Other exercises are more important and the boiler-plate code in the script
-can be grabbed from some of the code examples in the source tree.
+```lua
+
+system_load("builtin/mouse.lua")()
+local cursor = color_surface(8,8, 0, 255, 0)
+mouse_setup(cursor, 65535, 1, true, false)
+
+```
+
+the '65535' places the cursor at the highest possible order slot (always on top),
+the '1' indicates that it will only try and evaluate the topmost item if multiple
+are stacked, the 'true' sets a cached pick to be default rather than quering the
+engine on every mouse sample, and the 'false' says that the cursor starts visible.
 
 _Hint 1:_ Gestures need access to a timer, connect mouse_tick in your clock_pulse.
 
@@ -75,7 +88,3 @@ _Hint 4:_ _mouse_addlistener(handler, events)_ handler table should have a field
 for _own_ (callback(vid) return true if the handler takes care of the vid), for
 _name_ and one function entry for each event ('click', 'over', 'out', 'drag',
 'press', 'release', 'drop', 'hover', 'motion', 'dblclick', 'rclick').
-
-## Internals Level
-
-(Internals will be fleshed out when all normal exercises are ready)

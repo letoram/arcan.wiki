@@ -106,7 +106,3 @@ each of the four corners of the green square.
 
 _Hint 1:_ WORLDID does not work as a ref for _center_image_, but
 think of what _null_surface_ can be used for.
-
-## Internals Level
-
-(Internals will be fleshed out when all normal exercises are ready)

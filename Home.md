@@ -13,6 +13,7 @@ Articles (Engine Properties / Uses):
 * [Arcan versus Xorg - Approaching Feature Parity](https://arcan-fe.com/2018/10/17/arcan-versus-xorg-approaching-feature-parity/)
 * [Arcan versus Xorg - Feature Parity and Beyond](https://arcan-fe.com/2020/12/03/arcan-versus-xorg-feature-parity-and-beyond/)
 * [Leveraging the 'Display Server' to improve debugging](https://arcan-fe.com/2020/02/10/leveraging-the-display-server-to-improve-debugging/)
+* [Arcan as OS Design](https://arcan-fe.com/2021/09/20/arcan-as-operating-system-design/)
 
 Articles (APIs / development):
 * [Writing a KMScon/Console like WM using Arcan](https://arcan-fe.com/2018/10/31/walkthrough-writing-a-kmscon-console-like-window-manager-using-arcan/)
@@ -24,14 +25,6 @@ Related Projects:
 * [Senseye - Visualisation for Reverse Engineering](https://github.com/letoram/senseeye)
 * [Durden - Be-all (almost) Desktop Environment](http://durden.arcan-fe.com)
 * [Safespaces - Virtual Reality Desktop](https://github.com/letoram/safespaces)
-
-Generic Information:
-* [Roadmap](wiki/roadmap)
-* [Ontology](wiki/Ontology)
-* [Features](wiki/Features)
-* [Components and Status](wiki/Component-Status)
-* [Wayland Support](wiki/wayland)
-* [VR Support](wiki/VR-Support)
 
 Use Issues:
 * [Configuration Support](wiki/Configuration-Support)
@@ -47,6 +40,14 @@ Developer Information:
 * [Possible Experiments and Side-Projects](wiki/OddQuirk)
 * [Distribution Packaging notes](wiki/packaging)
 * [Wanted Contributions](wiki/contrib)
+
+Generic Information:
+* [Roadmap](wiki/roadmap)
+* [Ontology](wiki/Ontology)
+* [Features](wiki/Features)
+* [Components and Status](wiki/Component-Status)
+* [Wayland Support](wiki/wayland)
+* [VR Support](wiki/VR-Support)
 
 Documentation on internals:
 * [Namespacing](wiki/Engine-Namespace)

@@ -14,29 +14,40 @@ here:
 
 ```Lua
 function myfun(arg1, ...)
- local ul = 10;
- local tbl = {1, 2, 4, 8, 16, 32};
+ local ul = 10
+ local tbl = {1, 2, 4, 8, 16, 32}
 
  print(#tbl);
- tbl["can also be non-indexed"] = true;
- print(#tbl, "though these are counted differently");
+ tbl["can also be non-indexed"] = true
+ print(#tbl, "though these are counted differently")
 
  local sub = function(a, b)
-	ul = ul - 1;
-  return a + b + ul, a - b;
+	ul = ul - 1
+  return a + b + ul, a - b
  end
 
 -- index starts at 1, default step is +1, evaluation is <=
  for i=1,#tbl-1 do
-  print(sub(tbl[i], tbl[i+1], type(tbl[i]));
+  print(sub(tbl[i], tbl[i+1], type(tbl[i]))
  end
 
  for k,v in pairs(tbl) do
-  print(k, v);
+  print(k, v)
  end
 
+ for i,v in ipairs(tbl) do
+  print(i, v)
+ end
+
+ local me
+ me = function(i)
+  return "hi: " .. tostring(i)
+ end
+
+ print(me(12))
+
 -- ul = ul < 0 ? 0 : ul;
- ul = ul < 0 and 0 or ul;
+ ul = ul < 0 and 0 or ul
 end
 ```
 
@@ -115,6 +126,22 @@ dimensions (_image_surface_properties_).
 Take a look at the difference between drawing the text at an absolute grid
 position, and at an offset (+0.3).
 
-## Internals Level
+## 6. Handle Window Resizing
 
-(Internals will be fleshed out when all normal exercises are ready)
+A quirk that one have to deal with is that arcan can be run in several
+different contexts: as a display server/windowing system, as a client within an
+existing window system and as a client to itself.
+
+The last case has a whole lot of nuances to it that will be saved for much
+later, but the one thing to handle already is that of the window resizing. Not
+all windowing systems permit graphical clients like this one to just resize,
+and there might be a conflict resolution needed between the display size that
+the windowing system wants you to use, the size that you can provide, and the
+size that is ideal for your contents.
+
+This exercise requires that you run as a client in some other windowing system,
+X11, Quartz, Wayland and so on. In turn, this requires that arcan is built with
+a suitable platform, typically sdl2.
+
+Start by implementing an event handler for _display_state_ and print the VRESW
+and VRESH globals. Resize the window and notice how it changes.
