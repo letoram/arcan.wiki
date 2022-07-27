@@ -15,6 +15,11 @@ Articles (Engine Properties / Uses):
 * [Leveraging the 'Display Server' to improve debugging](https://arcan-fe.com/2020/02/10/leveraging-the-display-server-to-improve-debugging/)
 * [Arcan as OS Design](https://arcan-fe.com/2021/09/20/arcan-as-operating-system-design/)
 
+Articles (Developing a replacement for Terminals):
+* [Chasing the Dream of a Terminal Free CLI](https://arcan-fe.com/2016/12/29/chasing-the-dream-of-a-terminal-free-cli/)
+* [The Dawn of a new CLI](https://arcan-fe.com/2017/07/12/the-dawn-of-a-new-command-line-interface/)
+* [The Day of a new CLI](https://arcan-fe.com/2022/04/02/the-day-of-a-new-command-line-interface-shell/)
+
 Articles (APIs / development):
 * [Writing a KMScon/Console like WM using Arcan](https://arcan-fe.com/2018/10/31/walkthrough-writing-a-kmscon-console-like-window-manager-using-arcan/)
 * [Writing a low-level Arcan client](https://arcan-fe.com/2019/03/03/writing-a-low-level-arcan-client/)
@@ -24,7 +29,8 @@ Articles (APIs / development):
 Related Projects:
 * [Senseye - Visualisation for Reverse Engineering](https://github.com/letoram/senseeye)
 * [Durden - Be-all (almost) Desktop Environment](http://durden.arcan-fe.com)
-* [Safespaces - Virtual Reality Desktop](https://github.com/letoram/safespaces)
+* [Safespaces - Virtual Reality Desktop](https://github.com/letoram/safespaces) - [Article](https://arcan-fe.com/2018/03/29/safespaces-an-open-source-vr-desktop/)
+* [Pipeworld - ZUI Dataflow Environment](https://github.com/letoram/pipeworld) - [Article](https://arcan-fe.com/2021/04/12/introducing-pipeworld/)
 
 Use Issues:
 * [Configuration Support](wiki/Configuration-Support)
