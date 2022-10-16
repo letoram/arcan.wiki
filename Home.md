@@ -19,6 +19,7 @@ Articles (Developing a replacement for Terminals):
 * [Chasing the Dream of a Terminal Free CLI](https://arcan-fe.com/2016/12/29/chasing-the-dream-of-a-terminal-free-cli/)
 * [The Dawn of a new CLI](https://arcan-fe.com/2017/07/12/the-dawn-of-a-new-command-line-interface/)
 * [The Day of a new CLI](https://arcan-fe.com/2022/04/02/the-day-of-a-new-command-line-interface-shell/)
+* [Whipping up a new Shell: Lash#Cat9](https://arcan-fe.com/2022/10/15/whipping-up-a-new-shell-lashcat9/)
 
 Articles (APIs / development):
 * [Writing a KMScon/Console like WM using Arcan](https://arcan-fe.com/2018/10/31/walkthrough-writing-a-kmscon-console-like-window-manager-using-arcan/)
@@ -31,6 +32,7 @@ Related Projects:
 * [Durden - Be-all (almost) Desktop Environment](http://durden.arcan-fe.com)
 * [Safespaces - Virtual Reality Desktop](https://github.com/letoram/safespaces) - [Article](https://arcan-fe.com/2018/03/29/safespaces-an-open-source-vr-desktop/)
 * [Pipeworld - ZUI Dataflow Environment](https://github.com/letoram/pipeworld) - [Article](https://arcan-fe.com/2021/04/12/introducing-pipeworld/)
+* [Cat9 - Terminal liberated Shell](https://github.com/letoram/cat9) - [Article](https://arcan-fe.com/2022/10/15/whipping-up-a-new-shell-lashcat9/)
 
 Use Issues:
 * [Configuration Support](wiki/Configuration-Support)
