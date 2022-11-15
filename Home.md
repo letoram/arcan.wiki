@@ -44,10 +44,7 @@ Developer Information:
 * [Scripting Guides / Exercises](wiki/Exercises)
 * [Lua API Overview](wiki/API)
 * [TUI](wiki/TUI)
-* [LED Controllers](wiki/LED-Controllers)
-* [Possible Experiments and Side-Projects](wiki/OddQuirk)
-* [Distribution Packaging notes](wiki/packaging)
-* [Wanted Contributions](wiki/contrib)
+* [Bill of Materials](https://github.com/letoram/arcan/wiki/Bill-of-Materials)
 
 Generic Information:
 * [Roadmap](wiki/roadmap)
