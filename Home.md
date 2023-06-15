@@ -14,6 +14,7 @@ Articles (Engine Properties / Uses):
 * [Arcan versus Xorg - Feature Parity and Beyond](https://arcan-fe.com/2020/12/03/arcan-versus-xorg-feature-parity-and-beyond/)
 * [Leveraging the 'Display Server' to improve debugging](https://arcan-fe.com/2020/02/10/leveraging-the-display-server-to-improve-debugging/)
 * [Arcan as OS Design](https://arcan-fe.com/2021/09/20/arcan-as-operating-system-design/)
+* [The Quest for a Secure and Accessible Desktop](https://arcan-fe.com/2023/06/15/the-quest-for-a-secure-and-accessible-desktop/)
 
 Articles (Developing a replacement for Terminals):
 * [Chasing the Dream of a Terminal Free CLI](https://arcan-fe.com/2016/12/29/chasing-the-dream-of-a-terminal-free-cli/)
