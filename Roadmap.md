@@ -19,7 +19,7 @@ arcan-net tool. The big items for this series of releases are:
 * Finalizing TUI API
   - ~~Embedded / decode~~
   - ~~bindings~~
-  - Support Widgets (~~listview~~, ~~bufferview~~, ~~readline~~, linewindow)
+  - ~~Support Widgets (listview, bufferview, readline)~~
   - ~~complete CLI shell~~
 
 * Graphics
