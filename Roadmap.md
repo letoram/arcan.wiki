@@ -7,7 +7,7 @@ A big part of this is consolidated into the 'a12' protocol and the related
 arcan-net tool. The big items for this series of releases are:
 
 * Networking
-  - Rewrite networking frameserver to use A12 state machine
+  - ~~Rewrite networking frameserver to use A12 state machine~~
   - Separate TODO in (net/HACKING.md)
   - AGP backend that can output using A12
   - ~~A12 added to encode frameserver as well~~
@@ -18,15 +18,15 @@ arcan-net tool. The big items for this series of releases are:
 
 * Finalizing TUI API
   - ~~Embedded / decode~~
-  - bindings
+  - ~~bindings~~
   - Support Widgets (~~listview~~, ~~bufferview~~, ~~readline~~, linewindow)
-  - complete CLI shell
+  - ~~complete CLI shell~~
 
 * Graphics
   - ~~Remove CTM support~~, add model loading into decode frameserver
   - Multi-Card GPU
   - HDR support (special wiki for tracking)
-  - low level optimizations (rendertarget-scanout, atomic props) 
+  - ~~low level optimizations (rendertarget-scanout, atomic props)~~
   - ~~Server-side TUI rendering~~
 
 * Lua
