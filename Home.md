@@ -21,6 +21,8 @@ Articles (Developing a replacement for Terminals):
 * [The Dawn of a new CLI](https://arcan-fe.com/2017/07/12/the-dawn-of-a-new-command-line-interface/)
 * [The Day of a new CLI](https://arcan-fe.com/2022/04/02/the-day-of-a-new-command-line-interface-shell/)
 * [Whipping up a new Shell: Lash#Cat9](https://arcan-fe.com/2022/10/15/whipping-up-a-new-shell-lashcat9/)
+* [Cat9 Microdosing: Stash and List](https://arcan-fe.com/2024/05/17/cat9-microdosing-stash-and-list/)
+* [Cat9 Microdosing: Each and Contain](https://arcan-fe.com/2024/08/05/cat9-microdosing-each-and-contain/)
 
 Articles (APIs / development):
 * [Writing a KMScon/Console like WM using Arcan](https://arcan-fe.com/2018/10/31/walkthrough-writing-a-kmscon-console-like-window-manager-using-arcan/)
