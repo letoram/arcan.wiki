@@ -46,7 +46,7 @@ connecting external processes as both interactive and non-interactive
 producers and consumers. There are a number of frameserver archetype that
 dictate how they interact with the different appl layer APIs and how they
 are expected to behave. The design and use of this API is covered in
-[SHMIF](wiki/Shmif).
+[SHMIF](Shmif).
 
 The _Platform_ layer specifies a combination of input, audio, video and
 accelerated graphics implementations, along with a small set of hand-picked
@@ -60,7 +60,7 @@ The appl layer interface is the Lua scripting language and virtual machine. The
 programming model exposed by the API is event driven from a small set of entry
 points that match the states of the engine loop and special events (like device
 plug- unplug). The scripting perspective is covered in the
-[scripting guide](wiki/Exercises) and in [API Overview](wiki/API).
+[scripting guide](Exercises) and in [API Overview](API).
 
 The Lua API is tied to Lua5.1 in order to support both an interpreted Lua
 VM and the LuaJIT VM. The API model used is (almost) exclusively imperative/
@@ -208,7 +208,7 @@ in X11 and other display server technology is simply considered 'a client'.
 
 The least common denominator for all the different frameservers is that they
 are tied together through the API they are using, which is covered in greater
-detail here: [SHMIF](wiki/Shmif). A shmif connection is centered around a
+detail here: [SHMIF](Shmif). A shmif connection is centered around a
 segment (video buffers, audio buffers, event queue and metadata) where there is
 one guaranteed 'primary' segment and negotiable subsegments. These are typed as
 a hint towards their intended use, like CURSOR or POPUP. These double as a
