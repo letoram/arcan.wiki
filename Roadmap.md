@@ -9,12 +9,9 @@ arcan-net tool. The big items for this series of releases are:
 * Networking
   - ~~Rewrite networking frameserver to use A12 state machine~~
   - Separate TODO in (net/HACKING.md)
-  - AGP backend that can output using A12
   - ~~A12 added to encode frameserver as well~~
   - Packing formats for:
-    - LWA
     - ~~TUI~~
-    - VOBJ/VR
 
 * Finalizing TUI API
   - ~~Embedded / decode~~
@@ -24,27 +21,42 @@ arcan-net tool. The big items for this series of releases are:
 
 * Graphics
   - ~~Remove CTM support~~, add model loading into decode frameserver
-  - Multi-Card GPU
-  - HDR support (special wiki for tracking)
+  - ~~HDR support (special wiki for tracking)~~
   - ~~low level optimizations (rendertarget-scanout, atomic props)~~
   - ~~Server-side TUI rendering~~
 
-* Lua
-  - Asynch- compute jobs
-
 ## 0.7
-This series of releases is about the lose ends in the audio and 3d support
-and is the last stage of raw feature expansion.
+
+This series of releases is about the lose ends in the audio and 3d support,
+improve and finalize network features and is the last stage of raw feature
+expansion.
  
 * Audio
-  - Split audio up to use the same platform structure as video
-  - Add plugging for simplified backends
+  - ~~Split audio up to use the same platform structure as video~~
+  - ~~Add plugging for simplified backends~~
   - Migrate to f16 as native sample format
   - Expose better device controls and routing rules to Lua layer
 
+* Network
+  - Building transparent network topologies between directory servers
+  - User- generated file storage and retrieval
+  - API for server side appl controllers
+  - ALT and AGP wire formats for remote rendering
+
+* Graphics
+  - simplified and faster text surfaces
+  - Atlas support for glyph cache resolution
+  - Improve TUI/Tpack to handle shaped non-monospace rows
+  - multi-channel Signed Distance Fields for atlases
+
 * 3D
   - Event- driven collision detection and response
-  - VR client compositing
+  - Camera improvements for culling and occlusion
+  - VR client compositing (OpenXR implementation)
+  - Decode support for passing 3D models to main process
+
+* Cleanup
+  - Libify src/platform into arcan-abc
 
 ## 0.8.x
 With 0.7 marking the end of feature expansion, it is time for quality and
