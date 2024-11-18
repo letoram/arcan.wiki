@@ -4,6 +4,7 @@ Dissemination:
 * [Design Slides](https://speakerdeck.com/letoram/arcan-design)
 * [Scripting Slides](https://speakerdeck.com/letoram/arcan-developer-intro)
 * [Ph.D Thesis (2013)](http://www.diva-portal.org/smash/record.jsf?pid=diva2%3A834593&dswid=-9823)
+* [Interview by David Chisnall @ Lobste.rs](https://lobste.rs/s/w3zkxx/lobsters_interview_with_bjorn_stahl)
 
 Articles (Engine Properties / Uses):
 * [One Night in Rio: Vacation Photos from Plan9](https://arcan-fe.com/2017/04/17/one-night-in-rio-vacation-photos-from-plan9/)
@@ -15,6 +16,7 @@ Articles (Engine Properties / Uses):
 * [Leveraging the 'Display Server' to improve debugging](https://arcan-fe.com/2020/02/10/leveraging-the-display-server-to-improve-debugging/)
 * [Arcan as OS Design](https://arcan-fe.com/2021/09/20/arcan-as-operating-system-design/)
 * [The Quest for a Secure and Accessible Desktop](https://arcan-fe.com/2023/06/15/the-quest-for-a-secure-and-accessible-desktop/)
+* [Accessible Arcan: Out of Sight](https://arcan-fe.com/2024/10/18/accessible-arcan-out-of-sight/)
 
 Articles (Developing a replacement for Terminals):
 * [Chasing the Dream of a Terminal Free CLI](https://arcan-fe.com/2016/12/29/chasing-the-dream-of-a-terminal-free-cli/)
@@ -23,6 +25,7 @@ Articles (Developing a replacement for Terminals):
 * [Whipping up a new Shell: Lash#Cat9](https://arcan-fe.com/2022/10/15/whipping-up-a-new-shell-lashcat9/)
 * [Cat9 Microdosing: Stash and List](https://arcan-fe.com/2024/05/17/cat9-microdosing-stash-and-list/)
 * [Cat9 Microdosing: Each and Contain](https://arcan-fe.com/2024/08/05/cat9-microdosing-each-and-contain/)
+* [A Spreadsheet and a Debugger Walks into a Shell](https://arcan-fe.com/2024/09/16/a-spreadsheet-and-a-debugger-walks-into-a-shell/)
 
 Articles (APIs / development):
 * [Writing a KMScon/Console like WM using Arcan](https://arcan-fe.com/2018/10/31/walkthrough-writing-a-kmscon-console-like-window-manager-using-arcan/)
@@ -31,7 +34,7 @@ Articles (APIs / development):
 * [Interfacing with a Stream Deck Device](https://arcan-fe.com/2019/10/30/interfacing-with-a-stream-deck-device/)
 
 Related Projects:
-* [Senseye - Visualisation for Reverse Engineering](https://github.com/letoram/senseeye)
+* [Senseye - Visualisation for Reverse Engineering](https://github.com/letoram/senseye/wiki)
 * [Durden - Be-all (almost) Desktop Environment](http://durden.arcan-fe.com)
 * [Safespaces - Virtual Reality Desktop](https://github.com/letoram/safespaces) - [Article](https://arcan-fe.com/2018/03/29/safespaces-an-open-source-vr-desktop/)
 * [Pipeworld - ZUI Dataflow Environment](https://github.com/letoram/pipeworld) - [Article](https://arcan-fe.com/2021/04/12/introducing-pipeworld/)
