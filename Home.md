@@ -5,6 +5,7 @@ Dissemination:
 * [Scripting Slides](https://speakerdeck.com/letoram/arcan-developer-intro)
 * [Ph.D Thesis (2013)](http://www.diva-portal.org/smash/record.jsf?pid=diva2%3A834593&dswid=-9823)
 * [Interview by David Chisnall @ Lobste.rs (2024)](https://lobste.rs/s/w3zkxx/lobsters_interview_with_bjorn_stahl)
+* [12 Principles for a Diverging Desktop Future](https://www.divergent-desktop.org/blog/2020/08/10/principles-overview/)
 
 Articles (Engine Properties / Uses):
 * [One Night in Rio: Vacation Photos from Plan9](https://arcan-fe.com/2017/04/17/one-night-in-rio-vacation-photos-from-plan9/)
